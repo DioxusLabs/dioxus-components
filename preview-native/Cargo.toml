@@ -1,0 +1,17 @@
+[package]
+name = "preview-native"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.96.1"
+
+[dependencies]
+dioxus.workspace = true
+preview = { path = "../preview" }
+
+[features]
+native = ["dioxus/native"]
+
+[[bin]]
+name = "preview-native"
+path = "src/main.rs"
+required-features = ["native"]

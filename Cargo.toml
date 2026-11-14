@@ -10,9 +10,11 @@ dioxus-icons = "=0.2.0-alpha.4"
 dioxus-primitives = { path = "primitives" }
 dioxus-rsx = "=0.8.0-alpha.4"
 dioxus-ssr = "=0.8.0-alpha.4"
+dioxus-test = { git = "https://github.com/DioxusLabs/dioxus-test" }
 dioxus-timers = "=0.8.0-alpha.4"
 dioxus-vdom = "=0.8.0-alpha.4"
 lazy-js-bundle = "=0.8.0-alpha.4"
+tokio = { version = "1.48", features = ["time", "macros", "rt"] }
 tracing = { version = "0.1", features = ["std"] }
 
 [profile.release]

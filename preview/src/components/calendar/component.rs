@@ -574,4 +574,227 @@ mod tests {
 
         assert_eq!(html.matches("role=\"grid\"").count(), 3);
     }
+
+    #[component]
+    fn TestCalendar() -> Element {
+        let mut view_date = use_signal(|| fixed_date(2026, Month::May, 15));
+        rsx! {
+            Calendar {
+                view_date: view_date(),
+                today: fixed_date(2026, Month::May, 15),
+                on_view_change: move |d: Date| view_date.set(d),
+            }
+        }
+    }
+
+    use dioxus_test::{
+        DocumentTester, by_role,
+        matchers::{attribute, eq, has_focus, some},
+        render, Result, Role,
+    };
+
+    /// Asserts that the `<select>` with the given aria label has the given option selected.
+    async fn expect_select_value(
+        tester: &DocumentTester,
+        aria_label: &str,
+        value: &str,
+    ) -> Result<()> {
+        tester
+            .query(format!(r#"select[aria-label="{aria_label}"] option[selected="true"]"#))
+            .expect(attribute("value", some(eq(value))))
+            .await?;
+        Ok(())
+    }
+
+    /// Asserts that the given day of the currently displayed month is focused.
+    async fn expect_day_focused(tester: &DocumentTester, day: u8) -> Result<()> {
+        tester
+            .query_all(r#"button[data-month="current"]"#)
+            .nth(day as usize - 1)
+            .expect(has_focus())
+            .await?;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn previous_and_next_month_buttons_change_the_displayed_month() -> Result<()> {
+        // Arrange: the calendar initially displays May 2026
+        let tester = render(TestCalendar);
+        expect_select_value(&tester, "Month", "5").await?;
+        expect_select_value(&tester, "Year", "2026").await?;
+
+        // Act: click the previous-month button
+        tester
+            .query(by_role(Role::Button).having_name(eq("Previous month")))
+            .click()
+            .await?;
+
+        // Assert: April 2026 is displayed
+        expect_select_value(&tester, "Month", "4").await?;
+        expect_select_value(&tester, "Year", "2026").await?;
+
+        // Act: click the next-month button
+        tester
+            .query(by_role(Role::Button).having_name(eq("Next month")))
+            .click()
+            .await?;
+
+        // Assert: back to May 2026
+        expect_select_value(&tester, "Month", "5").await?;
+        expect_select_value(&tester, "Year", "2026").await?;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn arrow_keys_move_focus_by_day_and_week() -> Result<()> {
+        // Arrange: the view date (2026-05-15) is the initially focusable day
+        let tester = render(TestCalendar);
+        tester
+            .query(r#"button[data-month="current"][tabindex="0"]"#)
+            .focus()
+            .await?;
+        expect_day_focused(&tester, 15).await?;
+
+        // Act: ArrowRight moves focus to the next day
+        tester.key_down(Key::Named(NamedKey::ArrowRight), Modifiers::empty())?;
+        // Assert
+        expect_day_focused(&tester, 16).await?;
+
+        // Act: ArrowLeft moves focus back to the original day
+        tester.key_down(Key::Named(NamedKey::ArrowLeft), Modifiers::empty())?;
+        // Assert
+        expect_day_focused(&tester, 15).await?;
+
+        // Act: ArrowDown moves focus a week forward
+        tester.key_down(Key::Named(NamedKey::ArrowDown), Modifiers::empty())?;
+        // Assert
+        expect_day_focused(&tester, 22).await?;
+
+        // Act: ArrowUp moves focus a week back
+        tester.key_down(Key::Named(NamedKey::ArrowUp), Modifiers::empty())?;
+        // Assert
+        expect_day_focused(&tester, 15).await?;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn arrow_right_on_the_last_day_wraps_to_the_first_day_of_the_next_month() -> Result<()> {
+        // Arrange: focus the last day of May 2026
+        let tester = render(TestCalendar);
+        tester
+            .query_all(r#"button[data-month="current"]"#)
+            .nth(30)
+            .focus()
+            .await?;
+        expect_day_focused(&tester, 31).await?;
+
+        // Act
+        tester.key_down(Key::Named(NamedKey::ArrowRight), Modifiers::empty())?;
+
+        // Assert: the view moved to June and June 1 is focused
+        expect_select_value(&tester, "Month", "6").await?;
+        expect_day_focused(&tester, 1).await?;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn arrow_down_moves_forward_one_year_in_weeks_and_arrow_up_moves_back() -> Result<()> {
+        // Arrange: focus the first day of the viewed month (May 1, 2026)
+        let tester = render(TestCalendar);
+        tester
+            .query_all(r#"button[data-month="current"]"#)
+            .first()
+            .focus()
+            .await?;
+
+        // The number of ArrowDown presses (one week each) needed to reach the same month next year
+        let start = fixed_date(2026, Month::May, 1);
+        let target = fixed_date(2027, Month::May, 1);
+        let weeks_to_move = ((target - start).whole_days() + 6) / 7;
+
+        // Act: move forward one year in weeks
+        for _ in 0..weeks_to_move {
+            tester.key_down(Key::Named(NamedKey::ArrowDown), Modifiers::empty())?;
+        }
+        // Assert: same month, next year
+        expect_select_value(&tester, "Year", "2027").await?;
+        expect_select_value(&tester, "Month", "5").await?;
+
+        // Act: move back one year in weeks
+        for _ in 0..weeks_to_move {
+            tester.key_down(Key::Named(NamedKey::ArrowUp), Modifiers::empty())?;
+        }
+        // Assert: back to the original month and year
+        expect_select_value(&tester, "Year", "2026").await?;
+        expect_select_value(&tester, "Month", "5").await?;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn shift_arrow_down_moves_to_the_next_month_and_shift_arrow_up_returns() -> Result<()> {
+        // Arrange
+        let tester = render(TestCalendar);
+        tester
+            .query_all(r#"button[data-month="current"]"#)
+            .first()
+            .focus()
+            .await?;
+
+        // Act: Shift+ArrowDown moves one month forward
+        tester.key_down(Key::Named(NamedKey::ArrowDown), Modifiers::SHIFT)?;
+        // Assert
+        expect_select_value(&tester, "Month", "6").await?;
+        expect_select_value(&tester, "Year", "2026").await?;
+
+        // Act: Shift+ArrowUp moves one month back
+        tester.key_down(Key::Named(NamedKey::ArrowUp), Modifiers::SHIFT)?;
+        // Assert
+        expect_select_value(&tester, "Month", "5").await?;
+        expect_select_value(&tester, "Year", "2026").await?;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn arrow_right_visits_every_day_of_the_month_in_order() -> Result<()> {
+        // May 2026 has 31 days
+        const DAYS_IN_MAY_2026: u8 = 31;
+
+        // Arrange: focus the first day of the month
+        let tester = render(TestCalendar);
+        tester
+            .query_all(r#"button[data-month="current"]"#)
+            .first()
+            .focus()
+            .await?;
+        expect_day_focused(&tester, 1).await?;
+
+        // Act + Assert: each ArrowRight moves focus to the next day, visiting 1..=31 in order
+        for day in 2..=DAYS_IN_MAY_2026 {
+            tester.key_down(Key::Named(NamedKey::ArrowRight), Modifiers::empty())?;
+            expect_day_focused(&tester, day).await?;
+        }
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn arrow_left_visits_every_day_of_the_month_in_reverse() -> Result<()> {
+        // May 2026 has 31 days
+        const DAYS_IN_MAY_2026: u8 = 31;
+
+        // Arrange: focus the last day of the month
+        let tester = render(TestCalendar);
+        tester
+            .query_all(r#"button[data-month="current"]"#)
+            .last()
+            .focus()
+            .await?;
+        expect_day_focused(&tester, DAYS_IN_MAY_2026).await?;
+
+        // Act + Assert: each ArrowLeft moves focus to the previous day, visiting 31..=1 in order
+        for day in (1..DAYS_IN_MAY_2026).rev() {
+            tester.key_down(Key::Named(NamedKey::ArrowLeft), Modifiers::empty())?;
+            expect_day_focused(&tester, day).await?;
+        }
+        Ok(())
+    }
 }

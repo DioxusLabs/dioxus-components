@@ -588,30 +588,41 @@ mod tests {
     }
 
     use dioxus_test::{
-        DocumentTester, by_role,
-        matchers::{attribute, eq, has_focus, some},
+        DocumentTester, by_name, by_role,
+        matchers::{contains_substring, eq, has_focus, inner_html},
         render, Result, Role,
     };
 
-    /// Asserts that the `<select>` with the given aria label has the given option selected.
-    async fn expect_select_value(
-        tester: &DocumentTester,
-        aria_label: &str,
-        value: &str,
-    ) -> Result<()> {
+    fn date_label(date: Date) -> String {
+        format!(
+            "{}, {} {}, {}",
+            date.weekday(),
+            date.month(),
+            date.day(),
+            date.year()
+        )
+    }
+
+    async fn expect_date_focused(tester: &DocumentTester, date: Date) -> Result<()> {
         tester
-            .query(format!(r#"select[aria-label="{aria_label}"] option[selected="true"]"#))
-            .expect(attribute("value", some(eq(value))))
+            .query(by_name(eq(date_label(date))))
+            .expect(has_focus())
             .await?;
         Ok(())
     }
 
-    /// Asserts that the given day of the currently displayed month is focused.
-    async fn expect_day_focused(tester: &DocumentTester, day: u8) -> Result<()> {
+    async fn expect_month_year(tester: &DocumentTester, month: u8, year: i32) -> Result<()> {
         tester
-            .query_all(r#"button[data-month="current"]"#)
-            .nth(day as usize - 1)
-            .expect(has_focus())
+            .query(by_role(Role::ComboBox).having_name(eq("Month")))
+            .expect(inner_html(contains_substring(format!(
+                r#"<option value="{month}" selected="true">"#
+            ))))
+            .await?;
+        tester
+            .query(by_role(Role::ComboBox).having_name(eq("Year")))
+            .expect(inner_html(contains_substring(format!(
+                r#"<option value="{year}" selected="true">"#
+            ))))
             .await?;
         Ok(())
     }
@@ -625,8 +636,7 @@ mod tests {
             .click()
             .await?;
 
-        expect_select_value(&tester, "Month", "4").await?;
-        expect_select_value(&tester, "Year", "2026").await?;
+        expect_month_year(&tester, 4, 2026).await?;
         Ok(())
     }
 
@@ -639,8 +649,7 @@ mod tests {
             .click()
             .await?;
 
-        expect_select_value(&tester, "Month", "6").await?;
-        expect_select_value(&tester, "Year", "2026").await?;
+        expect_month_year(&tester, 6, 2026).await?;
         Ok(())
     }
 
@@ -648,13 +657,13 @@ mod tests {
     async fn arrow_right_moves_focus_to_the_next_day() -> Result<()> {
         let tester = render(TestCalendar);
         tester
-            .query(r#"button[data-month="current"][tabindex="0"]"#)
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, 15)))))
             .focus()
             .await?;
 
         tester.key_down(Key::Named(NamedKey::ArrowRight), Modifiers::empty())?;
 
-        expect_day_focused(&tester, 16).await?;
+        expect_date_focused(&tester, fixed_date(2026, Month::May, 16)).await?;
         Ok(())
     }
 
@@ -662,13 +671,13 @@ mod tests {
     async fn arrow_left_moves_focus_to_the_previous_day() -> Result<()> {
         let tester = render(TestCalendar);
         tester
-            .query(r#"button[data-month="current"][tabindex="0"]"#)
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, 15)))))
             .focus()
             .await?;
 
         tester.key_down(Key::Named(NamedKey::ArrowLeft), Modifiers::empty())?;
 
-        expect_day_focused(&tester, 14).await?;
+        expect_date_focused(&tester, fixed_date(2026, Month::May, 14)).await?;
         Ok(())
     }
 
@@ -676,13 +685,13 @@ mod tests {
     async fn arrow_down_moves_focus_a_week_forward() -> Result<()> {
         let tester = render(TestCalendar);
         tester
-            .query(r#"button[data-month="current"][tabindex="0"]"#)
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, 15)))))
             .focus()
             .await?;
 
         tester.key_down(Key::Named(NamedKey::ArrowDown), Modifiers::empty())?;
 
-        expect_day_focused(&tester, 22).await?;
+        expect_date_focused(&tester, fixed_date(2026, Month::May, 22)).await?;
         Ok(())
     }
 
@@ -690,13 +699,13 @@ mod tests {
     async fn arrow_up_moves_focus_a_week_back() -> Result<()> {
         let tester = render(TestCalendar);
         tester
-            .query(r#"button[data-month="current"][tabindex="0"]"#)
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, 15)))))
             .focus()
             .await?;
 
         tester.key_down(Key::Named(NamedKey::ArrowUp), Modifiers::empty())?;
 
-        expect_day_focused(&tester, 8).await?;
+        expect_date_focused(&tester, fixed_date(2026, Month::May, 8)).await?;
         Ok(())
     }
 
@@ -704,15 +713,14 @@ mod tests {
     async fn arrow_right_on_the_last_day_wraps_to_the_first_day_of_the_next_month() -> Result<()> {
         let tester = render(TestCalendar);
         tester
-            .query_all(r#"button[data-month="current"]"#)
-            .nth(30)
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, 31)))))
             .focus()
             .await?;
 
         tester.key_down(Key::Named(NamedKey::ArrowRight), Modifiers::empty())?;
 
-        expect_select_value(&tester, "Month", "6").await?;
-        expect_day_focused(&tester, 1).await?;
+        expect_month_year(&tester, 6, 2026).await?;
+        expect_date_focused(&tester, fixed_date(2026, Month::June, 1)).await?;
         Ok(())
     }
 
@@ -727,8 +735,7 @@ mod tests {
     async fn arrow_down_repeated_moves_forward_one_year() -> Result<()> {
         let tester = render(TestCalendar);
         tester
-            .query_all(r#"button[data-month="current"]"#)
-            .first()
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, 1)))))
             .focus()
             .await?;
 
@@ -736,8 +743,7 @@ mod tests {
             tester.key_down(Key::Named(NamedKey::ArrowDown), Modifiers::empty())?;
         }
 
-        expect_select_value(&tester, "Year", "2027").await?;
-        expect_select_value(&tester, "Month", "5").await?;
+        expect_month_year(&tester, 5, 2027).await?;
         Ok(())
     }
 
@@ -745,8 +751,7 @@ mod tests {
     async fn arrow_up_repeated_moves_back_one_year() -> Result<()> {
         let tester = render(TestCalendar);
         tester
-            .query_all(r#"button[data-month="current"]"#)
-            .first()
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, 1)))))
             .focus()
             .await?;
         for _ in 0..weeks_to_next_year() {
@@ -757,8 +762,7 @@ mod tests {
             tester.key_down(Key::Named(NamedKey::ArrowUp), Modifiers::empty())?;
         }
 
-        expect_select_value(&tester, "Year", "2026").await?;
-        expect_select_value(&tester, "Month", "5").await?;
+        expect_month_year(&tester, 5, 2026).await?;
         Ok(())
     }
 
@@ -766,15 +770,13 @@ mod tests {
     async fn shift_arrow_down_displays_the_next_month() -> Result<()> {
         let tester = render(TestCalendar);
         tester
-            .query_all(r#"button[data-month="current"]"#)
-            .first()
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, 1)))))
             .focus()
             .await?;
 
         tester.key_down(Key::Named(NamedKey::ArrowDown), Modifiers::SHIFT)?;
 
-        expect_select_value(&tester, "Month", "6").await?;
-        expect_select_value(&tester, "Year", "2026").await?;
+        expect_month_year(&tester, 6, 2026).await?;
         Ok(())
     }
 
@@ -782,15 +784,13 @@ mod tests {
     async fn shift_arrow_up_displays_the_previous_month() -> Result<()> {
         let tester = render(TestCalendar);
         tester
-            .query_all(r#"button[data-month="current"]"#)
-            .first()
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, 1)))))
             .focus()
             .await?;
 
         tester.key_down(Key::Named(NamedKey::ArrowUp), Modifiers::SHIFT)?;
 
-        expect_select_value(&tester, "Month", "4").await?;
-        expect_select_value(&tester, "Year", "2026").await?;
+        expect_month_year(&tester, 4, 2026).await?;
         Ok(())
     }
 
@@ -801,8 +801,7 @@ mod tests {
 
         let tester = render(TestCalendar);
         tester
-            .query_all(r#"button[data-month="current"]"#)
-            .first()
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, 1)))))
             .focus()
             .await?;
 
@@ -810,7 +809,7 @@ mod tests {
             tester.key_down(Key::Named(NamedKey::ArrowRight), Modifiers::empty())?;
         }
 
-        expect_day_focused(&tester, DAYS_IN_MAY_2026).await?;
+        expect_date_focused(&tester, fixed_date(2026, Month::May, DAYS_IN_MAY_2026)).await?;
         Ok(())
     }
 
@@ -821,8 +820,7 @@ mod tests {
 
         let tester = render(TestCalendar);
         tester
-            .query_all(r#"button[data-month="current"]"#)
-            .last()
+            .query(by_name(eq(date_label(fixed_date(2026, Month::May, DAYS_IN_MAY_2026)))))
             .focus()
             .await?;
 
@@ -830,7 +828,7 @@ mod tests {
             tester.key_down(Key::Named(NamedKey::ArrowLeft), Modifiers::empty())?;
         }
 
-        expect_day_focused(&tester, 1).await?;
+        expect_date_focused(&tester, fixed_date(2026, Month::May, 1)).await?;
         Ok(())
     }
 }

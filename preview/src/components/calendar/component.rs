@@ -536,6 +536,11 @@ fn DropDownIcon() -> Element {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use dioxus_test::{
+        by_name, by_role,
+        matchers::{contains_substring, eq, has_focus, inner_html},
+        render, DocumentTester, Result, Role,
+    };
 
     #[component]
     fn CalendarWithDefaultView() -> Element {
@@ -587,12 +592,6 @@ mod tests {
         }
     }
 
-    use dioxus_test::{
-        DocumentTester, by_name, by_role,
-        matchers::{contains_substring, eq, has_focus, inner_html},
-        render, Result, Role,
-    };
-
     fn date_label(date: Date) -> String {
         format!(
             "{}, {} {}, {}",
@@ -607,8 +606,7 @@ mod tests {
         tester
             .query(by_name(eq(date_label(date))))
             .expect(has_focus())
-            .await?;
-        Ok(())
+            .await
     }
 
     async fn expect_month_year(tester: &DocumentTester, month: u8, year: i32) -> Result<()> {
@@ -623,8 +621,7 @@ mod tests {
             .expect(inner_html(contains_substring(format!(
                 r#"<option value="{year}" selected="true">"#
             ))))
-            .await?;
-        Ok(())
+            .await
     }
 
     #[tokio::test]
@@ -636,8 +633,7 @@ mod tests {
             .click()
             .await?;
 
-        expect_month_year(&tester, 4, 2026).await?;
-        Ok(())
+        expect_month_year(&tester, 4, 2026).await
     }
 
     #[tokio::test]
@@ -649,8 +645,7 @@ mod tests {
             .click()
             .await?;
 
-        expect_month_year(&tester, 6, 2026).await?;
-        Ok(())
+        expect_month_year(&tester, 6, 2026).await
     }
 
     #[tokio::test]
@@ -663,8 +658,7 @@ mod tests {
 
         tester.key_down(Key::Named(NamedKey::ArrowRight), Modifiers::empty())?;
 
-        expect_date_focused(&tester, fixed_date(2026, Month::May, 16)).await?;
-        Ok(())
+        expect_date_focused(&tester, fixed_date(2026, Month::May, 16)).await
     }
 
     #[tokio::test]
@@ -677,8 +671,7 @@ mod tests {
 
         tester.key_down(Key::Named(NamedKey::ArrowLeft), Modifiers::empty())?;
 
-        expect_date_focused(&tester, fixed_date(2026, Month::May, 14)).await?;
-        Ok(())
+        expect_date_focused(&tester, fixed_date(2026, Month::May, 14)).await
     }
 
     #[tokio::test]
@@ -691,8 +684,7 @@ mod tests {
 
         tester.key_down(Key::Named(NamedKey::ArrowDown), Modifiers::empty())?;
 
-        expect_date_focused(&tester, fixed_date(2026, Month::May, 22)).await?;
-        Ok(())
+        expect_date_focused(&tester, fixed_date(2026, Month::May, 22)).await
     }
 
     #[tokio::test]
@@ -705,8 +697,7 @@ mod tests {
 
         tester.key_down(Key::Named(NamedKey::ArrowUp), Modifiers::empty())?;
 
-        expect_date_focused(&tester, fixed_date(2026, Month::May, 8)).await?;
-        Ok(())
+        expect_date_focused(&tester, fixed_date(2026, Month::May, 8)).await
     }
 
     #[tokio::test]
@@ -720,8 +711,7 @@ mod tests {
         tester.key_down(Key::Named(NamedKey::ArrowRight), Modifiers::empty())?;
 
         expect_month_year(&tester, 6, 2026).await?;
-        expect_date_focused(&tester, fixed_date(2026, Month::June, 1)).await?;
-        Ok(())
+        expect_date_focused(&tester, fixed_date(2026, Month::June, 1)).await
     }
 
     /// The number of ArrowDown presses (one week each) needed to reach the same month next year
@@ -743,8 +733,7 @@ mod tests {
             tester.key_down(Key::Named(NamedKey::ArrowDown), Modifiers::empty())?;
         }
 
-        expect_month_year(&tester, 5, 2027).await?;
-        Ok(())
+        expect_month_year(&tester, 5, 2027).await
     }
 
     #[tokio::test]
@@ -762,8 +751,7 @@ mod tests {
             tester.key_down(Key::Named(NamedKey::ArrowUp), Modifiers::empty())?;
         }
 
-        expect_month_year(&tester, 5, 2026).await?;
-        Ok(())
+        expect_month_year(&tester, 5, 2026).await
     }
 
     #[tokio::test]
@@ -776,8 +764,7 @@ mod tests {
 
         tester.key_down(Key::Named(NamedKey::ArrowDown), Modifiers::SHIFT)?;
 
-        expect_month_year(&tester, 6, 2026).await?;
-        Ok(())
+        expect_month_year(&tester, 6, 2026).await
     }
 
     #[tokio::test]
@@ -790,8 +777,7 @@ mod tests {
 
         tester.key_down(Key::Named(NamedKey::ArrowUp), Modifiers::SHIFT)?;
 
-        expect_month_year(&tester, 4, 2026).await?;
-        Ok(())
+        expect_month_year(&tester, 4, 2026).await
     }
 
     #[tokio::test]
@@ -809,8 +795,7 @@ mod tests {
             tester.key_down(Key::Named(NamedKey::ArrowRight), Modifiers::empty())?;
         }
 
-        expect_date_focused(&tester, fixed_date(2026, Month::May, DAYS_IN_MAY_2026)).await?;
-        Ok(())
+        expect_date_focused(&tester, fixed_date(2026, Month::May, DAYS_IN_MAY_2026)).await
     }
 
     #[tokio::test]
@@ -820,7 +805,11 @@ mod tests {
 
         let tester = render(TestCalendar);
         tester
-            .query(by_name(eq(date_label(fixed_date(2026, Month::May, DAYS_IN_MAY_2026)))))
+            .query(by_name(eq(date_label(fixed_date(
+                2026,
+                Month::May,
+                DAYS_IN_MAY_2026,
+            )))))
             .focus()
             .await?;
 
@@ -828,7 +817,6 @@ mod tests {
             tester.key_down(Key::Named(NamedKey::ArrowLeft), Modifiers::empty())?;
         }
 
-        expect_date_focused(&tester, fixed_date(2026, Month::May, 1)).await?;
-        Ok(())
+        expect_date_focused(&tester, fixed_date(2026, Month::May, 1)).await
     }
 }

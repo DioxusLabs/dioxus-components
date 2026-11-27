@@ -1,0 +1,16 @@
+{
+  "name": "navbar",
+  "description": "A navbar component for navigation between pages.",
+  "authors": ["Evan Almloff"],
+  "exclude": ["component.json"],
+  "cargoDependencies": [
+    {
+      "name": "dioxus-primitives",
+      "git": "https://github.com/DioxusLabs/components"
+    },
+    {
+      "name": "dioxus-icons",
+      "version": "0.2.0-alpha.4"
+    }
+  ]
+}

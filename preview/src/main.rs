@@ -42,7 +42,11 @@ mod dashboard;
 mod native;
 mod theme;
 
-#[cfg(all(feature = "native", not(feature = "server"), not(target_arch = "wasm32")))]
+#[cfg(all(
+    feature = "native",
+    not(feature = "server"),
+    not(target_arch = "wasm32")
+))]
 use native::NativeApp;
 
 fn is_native() -> bool {

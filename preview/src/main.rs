@@ -32,8 +32,10 @@ use dioxus_icons::lucide::{
     Pause, Play, SkipBack, SkipForward, X,
 };
 use std::str::FromStr;
+use std::time::Duration;
 use strum::{Display, EnumIter, EnumString, IntoEnumIterator};
 use unic_langid::{langid, LanguageIdentifier};
+use web_time::Instant;
 
 mod components;
 mod dashboard;
@@ -1464,35 +1466,29 @@ fn BlockPlayer() -> Element {
     let current_time = use_memo(move || format_track_time(progress_seconds().unwrap_or(0.0)));
     let duration_time = format_track_time(TRACK_DURATION_SECONDS);
 
-    use_effect(move || {
-        let mut timer = document::eval(
-            "setInterval(() => {
-                dioxus.send(performance.now());
-            }, 100);",
-        );
+    use_future(move || async move {
+        let mut last_tick = None;
 
-        spawn(async move {
-            let mut last_tick_ms: Option<f64> = None;
+        loop {
+            dioxus_timers::sleep(Duration::from_millis(100)).await;
+            let now = Instant::now();
+            let elapsed_seconds = last_tick
+                .replace(now)
+                .map(|last| now.duration_since(last).as_secs_f64().min(0.25))
+                .unwrap_or(0.0);
 
-            while let Ok(now_ms) = timer.recv::<f64>().await {
-                let elapsed_seconds = last_tick_ms
-                    .map(|last_ms| ((now_ms - last_ms) / 1000.0).clamp(0.0, 0.25))
-                    .unwrap_or(0.0);
-                last_tick_ms = Some(now_ms);
-
-                if !playing() {
-                    continue;
-                }
-
-                let current = progress_seconds().unwrap_or(0.0);
-                let next = if current >= TRACK_DURATION_SECONDS {
-                    0.0
-                } else {
-                    (current + elapsed_seconds).min(TRACK_DURATION_SECONDS)
-                };
-                progress_seconds.set(Some(next));
+            if !playing() {
+                continue;
             }
-        });
+
+            let current = progress_seconds().unwrap_or(0.0);
+            let next = if current >= TRACK_DURATION_SECONDS {
+                0.0
+            } else {
+                (current + elapsed_seconds).min(TRACK_DURATION_SECONDS)
+            };
+            progress_seconds.set(Some(next));
+        }
     });
 
     rsx! {

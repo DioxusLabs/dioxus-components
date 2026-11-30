@@ -10,12 +10,14 @@ dioxus-code = { workspace = true, features = ["macro", "lang-css"] }
 dioxus-icons.workspace = true
 dioxus-primitives.workspace = true
 dioxus-i18n.workspace = true
+dioxus-timers.workspace = true
 fastrand = { version = "2", features = ["js"] }
 palette = "0.7.6"
 unic-langid = { version = "0.9", features = ["macros"] }
 strum = { version = "0.27.2", features = ["derive"] }
 tracing = { workspace = true }
 time = { version = "0.3.44", features = ["std", "macros"] }
+web-time = "1"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 arboard = { version = "3", default-features = false, optional = true }

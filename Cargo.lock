@@ -5933,6 +5933,7 @@ dependencies = [
  "dioxus-icons",
  "dioxus-primitives",
  "dioxus-ssr",
+ "dioxus-timers",
  "dirs",
  "fastrand",
  "palette",
@@ -5942,6 +5943,7 @@ dependencies = [
  "time",
  "tracing",
  "unic-langid",
+ "web-time",
 ]
 
 [[package]]

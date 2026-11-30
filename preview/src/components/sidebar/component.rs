@@ -20,7 +20,7 @@ const SIDEBAR_WIDTH: &str = "16rem";
 const SIDEBAR_WIDTH_MOBILE: &str = "18rem";
 const SIDEBAR_WIDTH_ICON: &str = "3rem";
 const SIDEBAR_KEYBOARD_SHORTCUT: &str = "b";
-const MOBILE_BREAKPOINT: u32 = 768;
+const MOBILE_BREAKPOINT: f64 = 768.0;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub enum SidebarState {
@@ -131,42 +131,9 @@ pub fn use_sidebar() -> SidebarCtx {
     use_context::<SidebarCtx>()
 }
 
+#[allow(dead_code)]
 pub fn use_is_mobile() -> Signal<bool> {
-    let mut is_mobile = use_signal(|| false);
-
-    use_effect(move || {
-        spawn(async move {
-            let js_code = format!(
-                r#"
-                function checkMobile() {{
-                    return window.innerWidth < {MOBILE_BREAKPOINT};
-                }}
-                function handleResize() {{
-                    dioxus.send(checkMobile());
-                }}
-                window.__sidebarResizeHandler = handleResize;
-                window.addEventListener('resize', window.__sidebarResizeHandler);
-                dioxus.send(checkMobile());
-                "#
-            );
-            let mut eval = document::eval(&js_code);
-
-            while let Ok(result) = eval.recv::<bool>().await {
-                is_mobile.set(result);
-            }
-        });
-    });
-
-    use_drop(|| {
-        _ = document::eval(
-            r#"
-            window.removeEventListener('resize', window.__sidebarResizeHandler);
-            delete window.__sidebarResizeHandler;
-            "#,
-        );
-    });
-
-    is_mobile
+    use_sidebar().is_mobile
 }
 
 #[component]
@@ -177,7 +144,7 @@ pub fn SidebarProvider(
     #[props(extends = GlobalAttributes)] attributes: Vec<Attribute>,
     children: Element,
 ) -> Element {
-    let is_mobile = use_is_mobile();
+    let mut is_mobile = use_signal(|| false);
     let side = use_signal(|| SidebarSide::Left);
     let open_mobile = use_signal(|| false);
 
@@ -218,10 +185,8 @@ pub fn SidebarProvider(
             );
             let mut eval = document::eval(&js_code);
 
-            loop {
-                if eval.recv::<bool>().await.is_ok() {
-                    ctx.toggle();
-                }
+            while eval.recv::<bool>().await.is_ok() {
+                ctx.toggle();
             }
         });
     });
@@ -247,7 +212,18 @@ pub fn SidebarProvider(
     let merged = merge_attributes(vec![base, attributes]);
 
     rsx! {
-        div { ..merged, {children} }
+        div {
+            onresize: move |evt| {
+                if let Ok(size) = evt.data().get_border_box_size() {
+                    let mobile = size.width < MOBILE_BREAKPOINT;
+                    if *is_mobile.peek() != mobile {
+                        is_mobile.set(mobile);
+                    }
+                }
+            },
+            ..merged,
+            {children}
+        }
     }
 }
 

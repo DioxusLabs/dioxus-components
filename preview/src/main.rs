@@ -196,6 +196,9 @@ impl Route {
     }
 
     pub fn in_iframe() -> Option<bool> {
+        if is_native() {
+            return None;
+        }
         let route: Self = router().current();
         route.iframe()
     }
@@ -1043,7 +1046,7 @@ fn BlockComponentVariantHighlight(
         name,
         rs_highlighted: highlighted,
         css_highlighted,
-        component: _,
+        component: Comp,
     } = variant;
 
     let route_path = Route::ComponentBlockDemo {
@@ -1091,12 +1094,16 @@ fn BlockComponentVariantHighlight(
                     value: "Preview",
                     width: "100%",
                     position: "relative",
-                    iframe {
-                        src: "{iframe_src}",
-                        width: "100%",
-                        height: "600px",
-                        border: "1px solid var(--primary-color-6)",
-                        border_radius: "0.5em",
+                    if is_native() {
+                        div { class: "dx-native-block-preview", Comp {} }
+                    } else {
+                        iframe {
+                            src: "{iframe_src}",
+                            width: "100%",
+                            height: "600px",
+                            border: "1px solid var(--primary-color-6)",
+                            border_radius: "0.5em",
+                        }
                     }
                 }
                 TabContent {

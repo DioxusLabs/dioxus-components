@@ -53,7 +53,7 @@ pub fn theme_seed() {
 pub fn set_theme(dark_mode: bool) {
     #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
     if let Some(theme) = try_consume_context::<crate::native::NativeTheme>() {
-        theme.set(dark_mode);
+        theme.set_dark_mode(dark_mode);
         return;
     }
 
@@ -97,6 +97,11 @@ pub fn set_theme(dark_mode: bool) {
 
 #[component]
 pub fn DarkModeToggle() -> Element {
+    #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
+    if crate::is_native() {
+        return rsx! { crate::native::NativeThemeSwitch {} };
+    }
+
     rsx! {
         button {
             class: "dx-dark-mode-toggle dx-dark-mode-only",

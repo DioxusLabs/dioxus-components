@@ -1,5 +1,10 @@
 use dioxus::prelude::*;
+use std::cell::RefCell;
 use std::path::{Path, PathBuf};
+
+thread_local! {
+    static CLIPBOARD: RefCell<Option<arboard::Clipboard>> = const { RefCell::new(None) };
+}
 
 #[derive(Clone, Copy)]
 pub(crate) struct NativeTheme(Signal<bool>);
@@ -33,6 +38,20 @@ impl NativeTheme {
             }
         }
     }
+}
+
+pub(crate) fn copy(text: &str) -> bool {
+    let result = CLIPBOARD.with_borrow_mut(|slot| {
+        if slot.is_none() {
+            *slot = Some(arboard::Clipboard::new()?);
+        }
+        slot.as_mut().unwrap().set_text(text)
+    });
+    if let Err(error) = result {
+        tracing::warn!(%error, "could not copy preview text");
+        return false;
+    }
+    true
 }
 
 fn config_path() -> Option<PathBuf> {

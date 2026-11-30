@@ -52,3 +52,23 @@ test("preview theme persists and updates the sidebar iframe", async ({ page }) =
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
+
+test("preview copy buttons copy the command and visible code", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "Clipboard permission tested in Chromium");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("http://127.0.0.1:8080/component/?name=button");
+
+  const command = page.getByRole("button", { name: "Copy install command" }).first();
+  await command.click();
+  await expect(command).toHaveAttribute("data-copied", "true");
+  const readClipboard = () => page.evaluate(() => navigator.clipboard.readText());
+  await expect.poll(readClipboard).toBe("dx components add button");
+
+  await page.getByRole("tab", { name: "CODE", exact: true }).first().click();
+  const panel = page.getByRole("tabpanel").filter({ visible: true }).first();
+  const code = await panel.locator("pre:visible").innerText();
+  const copyCode = panel.getByRole("button", { name: "Copy code" });
+  await copyCode.click();
+  await expect(copyCode).toHaveAttribute("data-copied", "true");
+  await expect.poll(readClipboard).toBe(code);
+});

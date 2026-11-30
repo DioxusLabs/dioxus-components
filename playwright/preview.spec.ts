@@ -52,3 +52,19 @@ test("preview theme persists and updates the sidebar iframe", async ({ page }) =
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
+
+test("preview player advances, pauses and resumes", async ({ page }) => {
+  await page.goto("http://127.0.0.1:8080/");
+  const player = page.locator(".dx-widget-card").filter({ hasText: "Midnight City" });
+  const track = player.getByRole("slider", { name: "Track progress" });
+  const trackPosition = async () => Number(await track.getAttribute("aria-valuenow"));
+  await expect.poll(trackPosition).toBeGreaterThan(84.5);
+
+  const toggle = player.getByRole("button", { name: "Play or pause" });
+  await toggle.click();
+  const paused = await trackPosition();
+  await page.waitForTimeout(700);
+  expect(await trackPosition()).toBe(paused);
+  await toggle.click();
+  await expect.poll(trackPosition).toBeGreaterThan(paused + 0.5);
+});

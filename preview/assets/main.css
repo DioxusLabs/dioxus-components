@@ -27,6 +27,12 @@ body {
   font-weight: 400;
 }
 
+.dx-native-preview {
+  min-height: 100vh;
+  background-color: var(--primary-color);
+  color: var(--secondary-color-4);
+}
+
 /* Modern browsers with `scrollbar-*` support */
 @supports (scrollbar-width: auto) {
   :not(:hover) {

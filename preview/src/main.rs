@@ -37,7 +37,20 @@ use unic_langid::{langid, LanguageIdentifier};
 
 mod components;
 mod dashboard;
+#[cfg(all(feature = "native", not(target_arch = "wasm32")))]
+#[cfg_attr(feature = "server", allow(dead_code))]
+mod native;
 mod theme;
+
+#[cfg(all(feature = "native", not(feature = "server"), not(target_arch = "wasm32")))]
+use native::NativeApp;
+
+fn is_native() -> bool {
+    #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
+    return try_consume_context::<native::NativeTheme>().is_some();
+    #[cfg(not(all(feature = "native", not(target_arch = "wasm32"))))]
+    false
+}
 
 #[derive(Copy, Clone, PartialEq)]
 enum ComponentType {
@@ -69,6 +82,9 @@ struct ComponentVariantDemoData {
 
 #[cfg(not(feature = "server"))]
 fn main() {
+    #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
+    dioxus::launch(NativeApp);
+    #[cfg(not(all(feature = "native", not(target_arch = "wasm32"))))]
     dioxus::launch(App);
 }
 

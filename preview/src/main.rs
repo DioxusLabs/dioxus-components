@@ -1096,8 +1096,8 @@ fn BlockComponentVariantHighlight(
                     value: "Preview",
                     width: "100%",
                     position: "relative",
-                    if is_native() {
-                        div { class: "dx-native-block-preview", Comp {} }
+                    if let Some(preview) = native_block_preview(Comp, component_name, name) {
+                        {preview}
                     } else {
                         iframe {
                             src: "{iframe_src}",
@@ -1126,6 +1126,20 @@ fn BlockComponentVariantHighlight(
             }
         }
     }
+}
+
+fn native_block_preview(
+    _component: fn() -> Element,
+    _component_name: &str,
+    _variant: &str,
+) -> Option<Element> {
+    #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
+    if is_native() {
+        return Some(rsx! {
+            native::BlockPreview { key: "{_component_name}/{_variant}", component: _component }
+        });
+    }
+    None
 }
 
 #[component]

@@ -1,6 +1,9 @@
 use dioxus::prelude::*;
 use std::path::{Path, PathBuf};
 
+mod block_preview;
+pub(crate) use block_preview::BlockPreview;
+
 #[derive(Clone, Copy)]
 pub(crate) struct NativeTheme(Signal<bool>);
 

@@ -157,6 +157,10 @@
   color: var(--dx-sidebar-foreground);
 }
 
+.dx-sidebar-static[data-side="right"] {
+  order: 1;
+}
+
 .dx-sidebar-sheet {
   width: var(--dx-sidebar-width-mobile) !important;
   padding: 0 !important;
@@ -208,6 +212,10 @@
   .dx-sidebar-rail {
     display: flex;
   }
+}
+
+.dx-sidebar-static .dx-sidebar-rail {
+  display: none;
 }
 
 .dx-sidebar-rail::after {

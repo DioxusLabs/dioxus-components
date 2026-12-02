@@ -138,7 +138,7 @@ mod tests {
 
     #[test]
     fn copy_uses_the_native_shell_provider() {
-        let vdom = VirtualDom::new(|| VNode::empty());
+        let vdom = VirtualDom::new(VNode::empty);
         let shell = Arc::new(TestShell::default());
         vdom.in_scope(ScopeId::ROOT, || {
             provide_context::<Arc<dyn ShellProvider>>(shell.clone());

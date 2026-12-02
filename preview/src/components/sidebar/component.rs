@@ -270,6 +270,8 @@ pub fn Sidebar(
     if collapsible == SidebarCollapsible::None {
         let base = attributes!(div {
             class: Styles::dx_sidebar_static,
+            "data-collapsible": collapsible.as_str(),
+            "data-side": side.as_str(),
             "data-slot": "sidebar",
         });
         let merged = merge_attributes(vec![base, attributes]);

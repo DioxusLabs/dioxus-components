@@ -198,6 +198,9 @@ impl Route {
     }
 
     pub fn in_iframe() -> Option<bool> {
+        if is_native() {
+            return None;
+        }
         let route: Self = router().current();
         route.iframe()
     }
@@ -1045,7 +1048,7 @@ fn BlockComponentVariantHighlight(
         name,
         rs_highlighted: highlighted,
         css_highlighted,
-        component: _,
+        component: Comp,
     } = variant;
 
     let route_path = Route::ComponentBlockDemo {
@@ -1093,12 +1096,16 @@ fn BlockComponentVariantHighlight(
                     value: "Preview",
                     width: "100%",
                     position: "relative",
-                    iframe {
-                        src: "{iframe_src}",
-                        width: "100%",
-                        height: "600px",
-                        border: "1px solid var(--primary-color-6)",
-                        border_radius: "0.5em",
+                    if let Some(preview) = native_block_preview(Comp, component_name, name) {
+                        {preview}
+                    } else {
+                        iframe {
+                            src: "{iframe_src}",
+                            width: "100%",
+                            height: "600px",
+                            border: "1px solid var(--primary-color-6)",
+                            border_radius: "0.5em",
+                        }
                     }
                 }
                 TabContent {
@@ -1119,6 +1126,20 @@ fn BlockComponentVariantHighlight(
             }
         }
     }
+}
+
+fn native_block_preview(
+    _component: fn() -> Element,
+    _component_name: &str,
+    _variant: &str,
+) -> Option<Element> {
+    #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
+    if is_native() {
+        return Some(rsx! {
+            native::BlockPreview { key: "{_component_name}/{_variant}", component: _component }
+        });
+    }
+    None
 }
 
 #[component]

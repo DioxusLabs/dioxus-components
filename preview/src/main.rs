@@ -58,6 +58,22 @@ fn is_native() -> bool {
     false
 }
 
+fn copy_text(_text: &str) -> bool {
+    #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
+    if is_native() {
+        return native::copy(_text);
+    }
+    true
+}
+
+fn web_copy_handler(script: &'static str) -> Vec<Attribute> {
+    if is_native() {
+        Vec::new()
+    } else {
+        vec![Attribute::new("onclick", script, None, false)]
+    }
+}
+
 #[derive(Copy, Clone, PartialEq)]
 enum ComponentType {
     /// Normal component as default.
@@ -441,9 +457,9 @@ fn CodeBlock(source: HighlightedCode) -> Element {
         div {
             class: "dx-code-block",
             tabindex: "0",
-            PreviewCode { source: source.source }
+            PreviewCode { source: source.source.clone() }
         }
-        CopyButton { position: "absolute", top: "0.5em", right: "0.5em" }
+        CopyButton { code: source.source, position: "absolute", top: "0.5em", right: "0.5em" }
     }
 }
 
@@ -462,7 +478,10 @@ fn PreviewCode(source: HighlightedSource) -> Element {
 }
 
 #[component]
-fn CopyButton(#[props(extends=GlobalAttributes)] attributes: Vec<Attribute>) -> Element {
+fn CopyButton(
+    code: HighlightedSource,
+    #[props(extends=GlobalAttributes)] attributes: Vec<Attribute>,
+) -> Element {
     let mut copied = use_signal(|| false);
 
     rsx! {
@@ -471,8 +490,8 @@ fn CopyButton(#[props(extends=GlobalAttributes)] attributes: Vec<Attribute>) -> 
             r#type: "button",
             aria_label: "Copy code",
             "data-copied": copied,
-            "onclick": "const visiblePre = Array.from(this.parentNode.querySelectorAll('pre')).find((pre) => pre.offsetParent !== null); navigator.clipboard.writeText(visiblePre ? visiblePre.innerText : Array.from(this.parentNode.childNodes).filter((node) => node !== this).map((node) => node.textContent).join('').trim());",
-            onclick: move |_| copied.set(true),
+            onclick: move |_| copied.set(copy_text(code.source())),
+            ..web_copy_handler("const visiblePre = Array.from(this.parentNode.querySelectorAll('pre')).find((pre) => pre.offsetParent !== null); navigator.clipboard.writeText(visiblePre ? visiblePre.innerText : Array.from(this.parentNode.childNodes).filter((node) => node !== this).map((node) => node.textContent).join('').trim());"),
             ..attributes,
             if copied() {
                 CheckIcon {}
@@ -1978,8 +1997,8 @@ fn CopyCommandButton(command: String) -> Element {
             aria_label: "Copy install command",
             "data-command": "{command}",
             "data-copied": copied,
-            "onclick": "navigator.clipboard.writeText(this.dataset.command);",
-            onclick: move |_| copied.set(true),
+            onclick: move |_| copied.set(copy_text(&command)),
+            ..web_copy_handler("navigator.clipboard.writeText(this.dataset.command);"),
             if copied() {
                 CheckIcon {}
             } else {

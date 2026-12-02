@@ -1096,14 +1096,12 @@ dependencies = [
 [[package]]
 name = "const-array-vec"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65385d4df60bb6e7c1f1175ee99e65e620ab9c6f62a2dd3f43a785e579592a44"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 
 [[package]]
 name = "const-serialize"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "133e1c3afc4a7f84d03947f649b493f8dba2574bd32da977ce66732d83d238e0"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "const-array-vec",
  "const-serialize-macro",
@@ -1113,8 +1111,7 @@ dependencies = [
 [[package]]
 name = "const-serialize-macro"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d8dd5aa14fd9430599a3ba1cb3c69151b7cdc84a72e3bdf91c55ae81f47c0824"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1538,8 +1535,7 @@ dependencies = [
 [[package]]
 name = "dioxus"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "96637a5314d331c7c2099af4b4cd37270f7993426f119a519f4f11c162271059"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-asset-resolver",
  "dioxus-cli-config",
@@ -1565,8 +1561,7 @@ dependencies = [
 [[package]]
 name = "dioxus-asset-resolver"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c931c3d9af6d0bc11bcab61c4d77bc3208f833f0e1a81a28f565121577be63e"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dx-env",
  "http",
@@ -1599,8 +1594,7 @@ dependencies = [
 [[package]]
 name = "dioxus-cli-config"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a262f25fd0f8855dd65f150c156a772b6e10f42def66775e798d4db40c338a7b"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dx-env",
 ]
@@ -1636,20 +1630,17 @@ dependencies = [
 [[package]]
 name = "dioxus-config-macro"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "01445003c7c6959e7ee59a9b39fe63de214acc69fdf9cd2b3c55f46543cd741d"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 
 [[package]]
 name = "dioxus-config-macros"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "423a7fe5307d82eacf275e495b9e16d046089eefa9f4b26ec6449ecec777e749"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 
 [[package]]
 name = "dioxus-core"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2fb9207240fa6fbe346ff8d2dbc4d809ac99044858cbbadc2aa2061e067f1a7e"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-config-macros",
  "dioxus-document",
@@ -1665,8 +1656,7 @@ dependencies = [
 [[package]]
 name = "dioxus-desktop"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f27b9cb9f1d48a3deeef8f7ea205fe1e8ad75784bc5615865c2b909e749164e"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1723,8 +1713,7 @@ dependencies = [
 [[package]]
 name = "dioxus-devtools"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "312e4ea99a4bf9e9f22dec11f24b7f51db9c13d1a0213db599276c0112f767d8"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-devtools-types",
  "dioxus-signals",
@@ -1743,8 +1732,7 @@ dependencies = [
 [[package]]
 name = "dioxus-devtools-types"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a24465268826be4f8f072d0e19e4fda38d30505036a09641052ac76944a09d57"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-vdom",
  "serde",
@@ -1754,8 +1742,7 @@ dependencies = [
 [[package]]
 name = "dioxus-document"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8fc6f870db834e5e823bca6ba830d513deee1b2563d8f62ec26b53755f90606"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-html",
  "dioxus-vdom",
@@ -1772,8 +1759,7 @@ dependencies = [
 [[package]]
 name = "dioxus-fullstack"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bd4b07bdf0c136cc0965333ef07d3fb7c4836eb6a1457184194fa9f1108dc337"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -1838,8 +1824,7 @@ dependencies = [
 [[package]]
 name = "dioxus-fullstack-core"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e12063bae512b8a69d125688abd9e87760d462ad436cfe9db49569b7a226b761"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "anyhow",
  "axum-core",
@@ -1866,8 +1851,7 @@ dependencies = [
 [[package]]
 name = "dioxus-fullstack-macro"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6c84a22154e2668f232ce2862067ec5ee48982783b3f277a3ced9555feb887b"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "const_format",
  "convert_case 0.12.0",
@@ -1880,8 +1864,7 @@ dependencies = [
 [[package]]
 name = "dioxus-history"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "87f31e2a5cc14c906a7743808866bd1d2e3e8d023369cd5f1c314d42cb41dfb1"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-vdom",
  "tracing",
@@ -1890,8 +1873,7 @@ dependencies = [
 [[package]]
 name = "dioxus-hooks"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da36909ec09ecf932be31cd5b933ed3495b1f803afed93d6e823fbf1d278da75"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-signals",
  "dioxus-vdom",
@@ -1906,8 +1888,7 @@ dependencies = [
 [[package]]
 name = "dioxus-html"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "95d6a423da0477019a8c52021dde332c76c7763bffa8dd68a19cdf70c5cb6632"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "async-trait",
  "bytes",
@@ -1932,8 +1913,7 @@ dependencies = [
 [[package]]
 name = "dioxus-html-internal-macro"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dd18746f51962553ff3b2e2ec4ed52b6973eec617086d5b61c2323b790488f36"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "convert_case 0.12.0",
  "proc-macro2",
@@ -1970,8 +1950,7 @@ dependencies = [
 [[package]]
 name = "dioxus-interpreter-js"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c9de2b4e3a401d235a804e72e7b5da798be037c966d9dda6e7df2ba6c071c3a"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-html",
  "dioxus-vdom",
@@ -1989,8 +1968,7 @@ dependencies = [
 [[package]]
 name = "dioxus-liveview"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "daf22cacff795fc15a15b1bfaf611e1f64fa1d7a5b55c716023b7b1b485b4454"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "axum",
  "dioxus-cli-config",
@@ -2017,8 +1995,7 @@ dependencies = [
 [[package]]
 name = "dioxus-logger"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0224cd6f34eb547595f47c398edfd6ae32ec7bcaa26540f10ab508a6c3fc6ec6"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dx-env",
  "tracing",
@@ -2029,8 +2006,7 @@ dependencies = [
 [[package]]
 name = "dioxus-native"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "771cccbe7a7e7786fa957a0b31f86dc2925a3c95c952688d985247dc2ed00b32"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "android-activity",
  "anyrender",
@@ -2050,6 +2026,7 @@ dependencies = [
  "dioxus-history",
  "dioxus-html",
  "dioxus-native-dom",
+ "dioxus-signals",
  "dioxus-vdom",
  "futures-util",
  "keyboard-types",
@@ -2064,8 +2041,7 @@ dependencies = [
 [[package]]
 name = "dioxus-native-dom"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7136387f5ecb52ac2fd11ea301f464308a9dc8b7219ca5828acda647c04ce6a0"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "blitz-dom",
  "blitz-traits",
@@ -2095,8 +2071,7 @@ dependencies = [
 [[package]]
 name = "dioxus-router"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "476c7732a639cd07f45fbb41f0bb1d33cf597781883dfe8c07bc52a3c16daba1"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-history",
  "dioxus-hooks",
@@ -2115,8 +2090,7 @@ dependencies = [
 [[package]]
 name = "dioxus-router-macro"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8fdad9dcb22b9d86e4332df45c1972f379e9e52c11cc34c996d3c23a15575b58"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "base16",
  "digest",
@@ -2131,8 +2105,7 @@ dependencies = [
 [[package]]
 name = "dioxus-rsx"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c21c217d295f2955b4e8482a296d981da9efa54225df6d13cde57e4420df662"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-vdom-template",
  "proc-macro2",
@@ -2145,8 +2118,7 @@ dependencies = [
 [[package]]
 name = "dioxus-server"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eac3dc9e6f61c76479bf4eba209285863f2f2b7259d19df4b144f1dfe736314e"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2202,8 +2174,7 @@ dependencies = [
 [[package]]
 name = "dioxus-signals"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "28d7e12baef7058faf0680bb90c45d27b31cea1c8e8f11809626fdf3f4be7412"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-vdom",
  "futures-channel",
@@ -2218,8 +2189,7 @@ dependencies = [
 [[package]]
 name = "dioxus-ssr"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "74659c685afb084e49b0b0d80a21fbe2682ed740428006309c66dd2731163f9c"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "askama_escape",
  "dioxus-vdom",
@@ -2229,8 +2199,7 @@ dependencies = [
 [[package]]
 name = "dioxus-stores"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "34c17ba9e90e5b71f5c4bf256269122ac65fbc92c0004d0b38792ad18c1df723"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-signals",
  "dioxus-stores-macro",
@@ -2241,8 +2210,7 @@ dependencies = [
 [[package]]
 name = "dioxus-stores-macro"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c909e5e6b40f45c51cd33cbc8b9869ceb91c064ccaa370b702fae55ddea7f25a"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "convert_case 0.12.0",
  "proc-macro2",
@@ -2253,8 +2221,7 @@ dependencies = [
 [[package]]
 name = "dioxus-timers"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e9de3f3c6b3d591ce152d44b2eb531488edceaf4a437b604e8d2defcd4651bd5"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-hooks",
  "dioxus-signals",
@@ -2267,8 +2234,7 @@ dependencies = [
 [[package]]
 name = "dioxus-vdom"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d8feab7379dbd25ebda266611cadb64540a7ec2b254c073d472ca8b58d8d5e3"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "anyhow",
  "const_format",
@@ -2292,8 +2258,7 @@ dependencies = [
 [[package]]
 name = "dioxus-vdom-macro"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9bb7fa69e2749deb2aeaf11e00b00daa79d19b594cae3947c4bf7390dfb96aa1"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "convert_case 0.12.0",
  "dioxus-rsx",
@@ -2306,8 +2271,7 @@ dependencies = [
 [[package]]
 name = "dioxus-vdom-template"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30b17551d7024c94dec1ae896850dd901a6445b9b2405be47d94a3e7dd3fcc71"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "const-array-vec",
  "serde",
@@ -2317,8 +2281,7 @@ dependencies = [
 [[package]]
 name = "dioxus-web"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "717549b3d5cea7d2657462a854e759bd1748fa16a9ee178edb198b90dce0daca"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dioxus-devtools",
  "dioxus-document",
@@ -2494,8 +2457,7 @@ checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
 [[package]]
 name = "dx-env"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c4cfb31cdf47ea9b44c72f782091b933bb8bd7f885210846f80d1d459898b106"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "wasm-bindgen",
 ]
@@ -3010,8 +2972,7 @@ dependencies = [
 [[package]]
 name = "generational-box"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df4449a2b8f323c616540280e11e622d8d1d7ce59afe1f63ab2d0c4d9da4be5f"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "parking_lot",
  "tracing",
@@ -4332,8 +4293,7 @@ dependencies = [
 [[package]]
 name = "lazy-js-bundle"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b5b1c5eaa03221595f4837d136072de9acc7b9be975444e48d4cc5cf4ffe658"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 
 [[package]]
 name = "lazy_static"
@@ -4607,8 +4567,7 @@ dependencies = [
 [[package]]
 name = "manganis"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4d1ac4130b0d202be93baa20d1c87aa8dcd55f4422d374a59ae5b7c9f91440e3"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "const-serialize",
  "jni 0.21.1",
@@ -4622,8 +4581,7 @@ dependencies = [
 [[package]]
 name = "manganis-core"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "18434f73ab2e1b297aa1eae634e79d39fee867e8561187eb45b31cbdde408fe0"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "const-serialize",
  "dx-env",
@@ -4634,8 +4592,7 @@ dependencies = [
 [[package]]
 name = "manganis-macro"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c522f7465965071e3a9896ac8a39cd10eac3ee803107c130958d86d45c898709"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "dunce",
  "macro-string",
@@ -5900,6 +5857,7 @@ dependencies = [
  "dioxus-primitives",
  "dioxus-ssr",
  "dioxus-timers",
+ "dirs",
  "fastrand",
  "palette",
  "pulldown-cmark",
@@ -7374,8 +7332,7 @@ dependencies = [
 [[package]]
 name = "subsecond"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6560086e15f5465092922ebd1df4648c92464d4aa343b293bf1147de3642ea08"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "js-sys",
  "libc",
@@ -7393,8 +7350,7 @@ dependencies = [
 [[package]]
 name = "subsecond-types"
 version = "0.8.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "58c38bd70a37be20e43566b5f6280e39ac5b6c079505b94364e6fa599356756d"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=53c8f4555bcbc1c0869b3d8e5ead760d2ea37743#53c8f4555bcbc1c0869b3d8e5ead760d2ea37743"
 dependencies = [
  "serde",
 ]

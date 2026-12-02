@@ -19,6 +19,8 @@ tracing = { workspace = true }
 time = { version = "0.3.44", features = ["std", "macros"] }
 web-time = "1"
 
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+dirs = { version = "7", optional = true }
 
 [build-dependencies]
 dioxus = { workspace = true }
@@ -35,4 +37,4 @@ web = ["dioxus/web", "dioxus-primitives/web"]
 desktop = ["dioxus/desktop"]
 fullstack = ["dioxus/fullstack"]
 server = ["dioxus/server", "dioxus/fullstack"]
-native = ["dioxus/native"]
+native = ["dioxus/native", "dep:dirs"]

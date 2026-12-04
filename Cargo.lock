@@ -2258,7 +2258,7 @@ dependencies = [
 [[package]]
 name = "dioxus-test"
 version = "0.1.0"
-source = "git+https://github.com/DioxusLabs/dioxus-test#2cc4c58b455659c9e4fb9b0b7394c69a73411c1b"
+source = "git+https://github.com/DioxusLabs/dioxus-test?rev=2cc4c58b455659c9e4fb9b0b7394c69a73411c1b#2cc4c58b455659c9e4fb9b0b7394c69a73411c1b"
 dependencies = [
  "accesskit",
  "blitz-dom",

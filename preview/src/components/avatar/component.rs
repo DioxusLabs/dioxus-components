@@ -208,7 +208,7 @@ mod tests {
     use crate::components::avatar::ImageAvatar;
     use dioxus::prelude::*;
     use dioxus_test::{
-        by_label, by_role,
+        by_name, by_role,
         matchers::{attribute, eq, inner_html, some},
         render, Result, Role,
     };
@@ -237,6 +237,7 @@ mod tests {
     }
 
     #[tokio::test]
+    #[ignore = "Dioxus Native cannot deliver image error events (convert_image_data)"]
     async fn avatar_with_invalid_image_url_has_replacement_text() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -251,7 +252,7 @@ mod tests {
         let tester = render(TestComponent);
 
         tester
-            .query(by_label(eq("Error avatar")))
+            .query(by_name(eq("Error avatar")))
             .expect(inner_html(eq("EA")))
             .await
     }

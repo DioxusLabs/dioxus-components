@@ -10,7 +10,7 @@ dioxus-icons = "=0.2.0-alpha.4"
 dioxus-primitives = { path = "primitives" }
 dioxus-rsx = "=0.8.0-alpha.4"
 dioxus-ssr = "=0.8.0-alpha.4"
-dioxus-test = { git = "https://github.com/DioxusLabs/dioxus-test" }
+dioxus-test = { git = "https://github.com/DioxusLabs/dioxus-test", rev = "2cc4c58b455659c9e4fb9b0b7394c69a73411c1b" }
 dioxus-timers = "=0.8.0-alpha.4"
 dioxus-vdom = "=0.8.0-alpha.4"
 lazy-js-bundle = "=0.8.0-alpha.4"

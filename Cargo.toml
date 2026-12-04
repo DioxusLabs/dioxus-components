@@ -19,13 +19,13 @@ tracing = { version = "0.1", features = ["std"] }
 
 # Use the Blitz fork for every Blitz crate in the dependency graph.
 [patch.crates-io]
-blitz-dom = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
-blitz-traits = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
-blitz-html = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
-blitz-net = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
-blitz-paint = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
-blitz-shell = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
-stylo_taffy = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
+blitz-dom = { git = "https://github.com/hovinen/blitz", branch = "ally-improvements-on-released-version" }
+blitz-traits = { git = "https://github.com/hovinen/blitz", branch = "ally-improvements-on-released-version" }
+blitz-html = { git = "https://github.com/hovinen/blitz", branch = "ally-improvements-on-released-version" }
+blitz-net = { git = "https://github.com/hovinen/blitz", branch = "ally-improvements-on-released-version" }
+blitz-paint = { git = "https://github.com/hovinen/blitz", branch = "ally-improvements-on-released-version" }
+blitz-shell = { git = "https://github.com/hovinen/blitz", branch = "ally-improvements-on-released-version" }
+stylo_taffy = { git = "https://github.com/hovinen/blitz", branch = "ally-improvements-on-released-version" }
 
 [profile.release]
 opt-level = "z"

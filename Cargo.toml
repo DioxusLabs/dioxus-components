@@ -17,6 +17,10 @@ lazy-js-bundle = "=0.8.0-alpha.4"
 tokio = { version = "1.48", features = ["time", "macros", "rt"] }
 tracing = { version = "0.1", features = ["std"] }
 
+[patch.crates-io]
+blitz-dom = { git = "https://github.com/hovinen/blitz", branch = "support-native-selected-attribute" }
+blitz-traits = { git = "https://github.com/hovinen/blitz", branch = "support-native-selected-attribute" }
+
 [profile.release]
 opt-level = "z"
 debug = false

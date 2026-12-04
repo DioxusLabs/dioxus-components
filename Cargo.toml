@@ -10,16 +10,22 @@ dioxus-icons = "=0.2.0-alpha.4"
 dioxus-primitives = { path = "primitives" }
 dioxus-rsx = "=0.8.0-alpha.4"
 dioxus-ssr = "=0.8.0-alpha.4"
-dioxus-test = { git = "https://github.com/DioxusLabs/dioxus-test", rev = "2cc4c58b455659c9e4fb9b0b7394c69a73411c1b" }
+dioxus-test = { git = "https://github.com/DioxusLabs/dioxus-test" }
 dioxus-timers = "=0.8.0-alpha.4"
 dioxus-vdom = "=0.8.0-alpha.4"
 lazy-js-bundle = "=0.8.0-alpha.4"
 tokio = { version = "1.48", features = ["time", "macros", "rt"] }
 tracing = { version = "0.1", features = ["std"] }
 
+# Use the Blitz fork for every Blitz crate in the dependency graph.
 [patch.crates-io]
-blitz-dom = { git = "https://github.com/hovinen/blitz", branch = "support-native-selected-attribute" }
-blitz-traits = { git = "https://github.com/hovinen/blitz", branch = "support-native-selected-attribute" }
+blitz-dom = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
+blitz-traits = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
+blitz-html = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
+blitz-net = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
+blitz-paint = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
+blitz-shell = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
+stylo_taffy = { git = "https://github.com/hovinen/blitz", rev = "7154f308f6ca597a98120348fa754b255f426b8a" }
 
 [profile.release]
 opt-level = "z"

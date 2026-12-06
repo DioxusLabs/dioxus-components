@@ -633,6 +633,37 @@ struct DateSegmentProps<T: Clone + Integer + 'static> {
     pub attributes: Vec<Attribute>,
 }
 
+// Direction to delete characters within a date segment
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum SegmentDeleteDirection {
+    Backward,
+    Forward,
+}
+
+// Removes one character or clears the segment text without panicking on empty input
+fn delete_segment_text(
+    mut text: String,
+    direction: SegmentDeleteDirection,
+    clear_all: bool,
+) -> String {
+    if clear_all {
+        text.clear();
+        return text;
+    }
+
+    match direction {
+        SegmentDeleteDirection::Backward => {
+            text.pop();
+        }
+        SegmentDeleteDirection::Forward if !text.is_empty() => {
+            text.remove(0);
+        }
+        SegmentDeleteDirection::Forward => {}
+    }
+
+    text
+}
+
 #[component]
 fn DateSegment<T: Clone + Copy + Integer + FromStr + Display + 'static>(
     props: DateSegmentProps<T>,
@@ -664,17 +695,19 @@ fn DateSegment<T: Clone + Copy + Integer + FromStr + Display + 'static>(
 
     let mut ctx = use_context::<BaseDatePickerContext>();
 
-    let mut set_value = move |text: String| {
+    let mut set_value = move |text: String, auto_advance: bool, focus_prev_on_empty: bool| {
         if text.is_empty() {
             props.on_value_change.call(None);
-            ctx.focus.focus_prev();
+            if focus_prev_on_empty {
+                ctx.focus.focus_prev();
+            }
             return;
         }
         let min = props.min.cloned();
         let max = props.max.cloned();
 
         let value = text.parse::<T>().map(|v| v.min(max)).ok();
-        if let Some(value) = value {
+        if let Some(value) = value.filter(|_| auto_advance) {
             let inRange = value >= min && value <= max;
 
             // If adding a new digit would exceed max, move to next segment
@@ -682,7 +715,7 @@ fn DateSegment<T: Clone + Copy + Integer + FromStr + Display + 'static>(
             if inRange && newValue > max {
                 ctx.focus.focus_next();
             }
-        };
+        }
 
         props.on_value_change.call(value);
     };
@@ -718,31 +751,43 @@ fn DateSegment<T: Clone + Copy + Integer + FromStr + Display + 'static>(
                 if event.modifiers().ctrl() || event.modifiers().meta() || event.modifiers().alt() {
                     return;
                 }
-                if actual_char.parse::<T>().is_ok() {
+                if !(ctx.disabled)() && !(ctx.read_only)() && actual_char.parse::<T>().is_ok() {
                     let mut text = text_value();
                     if text.len() == props.max_length || reset_value() {
                         text = String::default();
                         reset_value.set(false);
                     };
                     text.push_str(&actual_char);
-                    set_value(text);
+                    set_value(text, true, true);
                 }
                 event.prevent_default();
                 event.stop_propagation();
             }
             Key::Backspace => {
-                let mut text = text_value();
-                if event.modifiers().ctrl() || event.modifiers().meta() {
-                    text.clear();
-                } else {
-                    text.pop();
+                event.prevent_default();
+                if (ctx.disabled)() || (ctx.read_only)() {
+                    return;
                 }
-                set_value(text);
+                reset_value.set(false);
+                let text = delete_segment_text(
+                    text_value(),
+                    SegmentDeleteDirection::Backward,
+                    event.modifiers().ctrl() || event.modifiers().meta(),
+                );
+                set_value(text, false, true);
             }
             Key::Delete => {
-                let mut text = text_value();
-                text.remove(0);
-                set_value(text);
+                event.prevent_default();
+                if (ctx.disabled)() || (ctx.read_only)() {
+                    return;
+                }
+                reset_value.set(false);
+                let text = delete_segment_text(
+                    text_value(),
+                    SegmentDeleteDirection::Forward,
+                    event.modifiers().ctrl() || event.modifiers().meta(),
+                );
+                set_value(text, false, false);
             }
             Key::ArrowLeft => {
                 ctx.focus.focus_prev();
@@ -1441,5 +1486,39 @@ mod tests {
         assert!(!html.contains("YYYY"));
         assert!(!html.contains("MM"));
         assert!(!html.contains("DD"));
+    }
+
+    #[test]
+    fn delete_segment_text_handles_empty_string_without_panicking() {
+        use SegmentDeleteDirection::{Backward, Forward};
+
+        assert_eq!(delete_segment_text(String::new(), Forward, false), "");
+        assert_eq!(delete_segment_text(String::new(), Backward, false), "");
+        assert_eq!(delete_segment_text(String::new(), Forward, true), "");
+        assert_eq!(delete_segment_text(String::new(), Backward, true), "");
+    }
+
+    #[test]
+    fn delete_segment_text_removes_chars_in_requested_direction() {
+        use SegmentDeleteDirection::{Backward, Forward};
+
+        let forward = delete_segment_text("2026".to_string(), Forward, false);
+        assert_eq!(forward, "026");
+        assert_eq!(delete_segment_text("5".to_string(), Forward, false), "");
+
+        let backward = delete_segment_text("2026".to_string(), Backward, false);
+        assert_eq!(backward, "202");
+        assert_eq!(delete_segment_text("5".to_string(), Backward, false), "");
+    }
+
+    #[test]
+    fn delete_segment_text_clears_entire_segment_with_modifier() {
+        use SegmentDeleteDirection::{Backward, Forward};
+
+        let forward = delete_segment_text("2026".to_string(), Forward, true);
+        assert_eq!(forward, "");
+
+        let backward = delete_segment_text("2026".to_string(), Backward, true);
+        assert_eq!(backward, "");
     }
 }

@@ -26,6 +26,10 @@ tracing.workspace = true
 serde = { version = "1.0", features = ["derive"] }
 palette = "0.7.6"
 
+# Enable JS-backed time automatically on browser wasm so calendar/date_picker defaults do not panic
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+time = { version = "0.3.44", features = ["wasm-bindgen"] }
+
 [build-dependencies]
 lazy-js-bundle.workspace = true
 

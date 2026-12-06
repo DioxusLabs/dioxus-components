@@ -2553,6 +2553,17 @@ mod tests {
     use time::macros::date;
 
     #[component]
+    fn CalendarWithDefaultDates() -> Element {
+        rsx! {
+            Calendar {
+                CalendarView {
+                    CalendarGrid {}
+                }
+            }
+        }
+    }
+
+    #[component]
     fn ConsecutiveCalendarViews() -> Element {
         rsx! {
             Calendar {
@@ -2598,6 +2609,16 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn calendar_renders_with_default_dates() {
+        let mut dom = VirtualDom::new(CalendarWithDefaultDates);
+        dom.rebuild_in_place();
+        let html = dioxus_ssr::render(&dom);
+
+        assert!(html.contains("role=\"grid\""));
+        assert!(html.contains("data-month=\"current\""));
     }
 
     #[test]

@@ -1106,7 +1106,12 @@ fn EmailClientDashboard(dark_mode: Option<bool>) -> Element {
     rsx! {
         document::Link { rel: "stylesheet", href: asset!("/assets/main.css") }
         document::Link { rel: "stylesheet", href: asset!("/assets/dx-components-theme.css") }
-        dashboard::views::email_client::EmailClient {}
+        div { class: "dx-demo-shell",
+            Navbar {}
+            div { class: "dx-demo-viewport",
+                dashboard::views::email_client::EmailClient {}
+            }
+        }
     }
 }
 

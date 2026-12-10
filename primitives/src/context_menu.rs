@@ -452,7 +452,7 @@ pub fn ContextMenuContent(props: ContextMenuContentProps) -> Element {
     let unique_id = use_unique_id();
     let id = use_id_or(unique_id, props.id);
 
-    let render = use_animated_open(id, open);
+    let animated = use_animated_open(open);
 
     use_outside_dismiss(ctx.root_id, move || {
         ctx.focus.clear_focus();
@@ -487,7 +487,7 @@ pub fn ContextMenuContent(props: ContextMenuContentProps) -> Element {
     });
 
     rsx! {
-        if render() {
+        if animated.render() {
             div {
                 id,
                 role: "menu",
@@ -504,7 +504,11 @@ pub fn ContextMenuContent(props: ContextMenuContentProps) -> Element {
                         ctx.focus.clear_focus();
                     }
                 },
-                onmounted: move |evt| menu_ref.set(Some(evt.data())),
+                onmounted: move |evt| {
+                    let data = evt.data();
+                    menu_ref.set(Some(data.clone()));
+                    animated.onmounted(data);
+                },
                 ..props.attributes,
 
                 {props.children}

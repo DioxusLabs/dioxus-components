@@ -336,15 +336,16 @@ pub fn DropdownMenuContent(props: DropdownMenuContentProps) -> Element {
 
     let unique_id = use_unique_id();
     let id = use_id_or(unique_id, props.id);
-    let render = use_animated_open(id, ctx.open);
+    let animated = use_animated_open(ctx.open);
 
     rsx! {
-        if render() {
+        if animated.render() {
             div {
                 id,
                 role: "listbox",
                 aria_labelledby: "{ctx.trigger_id}",
                 "data-state": if (ctx.open)() { "open" } else { "closed" },
+                onmounted: move |evt| animated.onmounted(evt.data()),
                 onpointerdown: move |event| {
                     // The user is starting a click inside the dropdown menu.
                     // Prevent the blur event from occurring during pointerdown,

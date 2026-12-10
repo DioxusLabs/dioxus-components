@@ -96,17 +96,18 @@ pub fn AlertDialogRoot(props: AlertDialogRootProps) -> Element {
 
     let id = use_unique_id();
     let id = use_id_or(id, props.id);
-    let render_element = use_animated_open(id, open);
+    let animated = use_animated_open(open);
 
     rsx! {
         document::Script {
             src: FOCUS_TRAP_JS,
             defer: true
         }
-        if render_element() {
+        if animated.render() {
             div {
                 id,
                 "data-state": if open() { "open" } else { "closed" },
+                onmounted: move |evt| animated.onmounted(evt.data()),
                 ..props.attributes,
                 {props.children}
             }

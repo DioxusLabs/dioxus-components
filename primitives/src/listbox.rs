@@ -1,11 +1,13 @@
 //! Shared listbox popup hooks.
 
+use std::rc::Rc;
+
 use dioxus_core::prelude::*;
 
 use crate::{
     selectable::SelectableContext,
     selection::{option_text_value, remove_option, sync_option, OptionState, RcPartialEqValue},
-    use_animated_open, use_effect, use_effect_cleanup, use_id_or, use_unique_id,
+    use_animated_open, use_effect, use_effect_cleanup, use_id_or, use_unique_id, AnimatedOpen,
 };
 
 #[derive(Clone, Copy)]
@@ -18,9 +20,17 @@ pub(crate) struct ListboxOptionContext {
     pub(crate) selected: ReadSignal<bool>,
 }
 
+#[derive(Clone, Copy)]
 pub(crate) struct ListboxState {
     pub(crate) id: Memo<String>,
     pub(crate) render: Memo<bool>,
+    animated: AnimatedOpen,
+}
+
+impl ListboxState {
+    pub(crate) fn onmounted(&self, data: Rc<MountedData>) {
+        self.animated.onmounted(data);
+    }
 }
 
 pub(crate) fn use_listbox_id(
@@ -37,20 +47,13 @@ pub(crate) fn use_listbox_id(
     id
 }
 
-pub(crate) fn use_listbox_render(
-    id: impl Readable<Target = String> + Copy + 'static,
-    open: impl Readable<Target = bool> + Copy + 'static,
-) -> Memo<bool> {
-    let render = use_animated_open(id, open);
-    use_memo(render)
-}
-
 pub(crate) fn use_listbox_container(
     id: ReadSignal<Option<String>>,
     mut selectable: SelectableContext,
 ) -> ListboxState {
     let id = use_listbox_id(id, selectable.list_id);
-    let render = use_listbox_render(id, selectable.open);
+    let animated = use_animated_open(selectable.open);
+    let render = use_memo(move || animated.render());
 
     use_context_provider(|| ListboxContext {
         render: render.into(),
@@ -68,7 +71,11 @@ pub(crate) fn use_listbox_container(
         }
     });
 
-    ListboxState { id, render }
+    ListboxState {
+        id,
+        render,
+        animated,
+    }
 }
 
 pub(crate) fn use_listbox_option<T: Clone + PartialEq + 'static>(

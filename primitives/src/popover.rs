@@ -213,10 +213,10 @@ pub fn PopoverContent(props: PopoverContentProps) -> Element {
     let gen_id = use_unique_id();
     let id = use_id_or(gen_id, props.id);
 
-    let render = use_animated_open(id, ctx.open);
+    let animated = use_animated_open(ctx.open);
 
     use_effect(move || {
-        if !render() {
+        if !animated.render() {
             return;
         }
         let is_modal = is_modal();
@@ -247,12 +247,13 @@ pub fn PopoverContent(props: PopoverContentProps) -> Element {
             src: FOCUS_TRAP_JS,
             defer: true
         }
-        if render() {
+        if animated.render() {
             PopoverContentRendered {
                 id,
                 class: props.class,
                 side: props.side,
                 align: props.align,
+                onmounted: move |evt: MountedEvent| animated.onmounted(evt.data()),
                 attributes: props.attributes,
                 children: props.children
             }
@@ -268,6 +269,7 @@ pub fn PopoverContentRendered(
     class: Option<String>,
     side: ContentSide,
     align: ContentAlign,
+    #[props(default)] onmounted: EventHandler<MountedEvent>,
     attributes: Vec<Attribute>,
     children: Element,
 ) -> Element {
@@ -294,6 +296,7 @@ pub fn PopoverContentRendered(
             "data-state": if is_open { "open" } else { "closed" },
             "data-side": side.as_str(),
             "data-align": align.as_str(),
+            onmounted: move |evt| onmounted.call(evt),
             ..attributes,
             {children}
         }

@@ -563,16 +563,19 @@ pub fn NavbarContent(props: NavbarContentProps) -> Element {
     let unique_id = use_unique_id();
     let id = use_id_or(unique_id, props.id);
 
-    let render = use_animated_open(id, nav_ctx.is_open);
-    use_deferred_collection_focus(nav_ctx.focus, nav_ctx.initial_focus, render);
+    let animated = use_animated_open(nav_ctx.is_open);
+    use_deferred_collection_focus(nav_ctx.focus, nav_ctx.initial_focus, move || {
+        animated.render()
+    });
 
     rsx! {
-        if render() {
+        if animated.render() {
             div {
                 id,
                 role: "menu",
                 "data-state": if (nav_ctx.is_open)() { "open" } else { "closed" },
                 "data-open-menu-direction": "{open_direction}",
+                onmounted: move |evt| animated.onmounted(evt.data()),
                 ..props.attributes,
                 {props.children}
             }

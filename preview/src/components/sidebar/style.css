@@ -459,14 +459,14 @@
   text-decoration: none;
 }
 
-.dx-sidebar-wrapper[data-mobile="false"] .dx-sidebar-desktop[data-side="left"] :is(.dx-sidebar-header, .dx-sidebar-menu-item:has(.dx-sidebar-menu-action)) .dx-sidebar-dropdown-menu-content {
+[data-mobile="false"] .dx-sidebar-desktop[data-side="left"] :is(.dx-sidebar-header, .dx-sidebar-menu-item:has(.dx-sidebar-menu-action)) .dx-sidebar-dropdown-menu-content {
   top: 0;
   left: 100%;
   margin-top: 0;
   margin-left: 0.5rem;
 }
 
-.dx-sidebar-wrapper[data-mobile="false"] .dx-sidebar-desktop[data-side="left"] .dx-sidebar-footer .dx-sidebar-dropdown-menu-content {
+[data-mobile="false"] .dx-sidebar-desktop[data-side="left"] .dx-sidebar-footer .dx-sidebar-dropdown-menu-content {
   top: auto;
   bottom: 0;
   left: 100%;
@@ -474,7 +474,7 @@
   margin-left: 0.5rem;
 }
 
-.dx-sidebar-wrapper[data-mobile="false"] .dx-sidebar-desktop[data-side="right"] :is(.dx-sidebar-header, .dx-sidebar-menu-item:has(.dx-sidebar-menu-action)) .dx-sidebar-dropdown-menu-content {
+[data-mobile="false"] .dx-sidebar-desktop[data-side="right"] :is(.dx-sidebar-header, .dx-sidebar-menu-item:has(.dx-sidebar-menu-action)) .dx-sidebar-dropdown-menu-content {
   top: 0;
   right: 100%;
   left: auto;
@@ -482,7 +482,7 @@
   margin-right: 0.5rem;
 }
 
-.dx-sidebar-wrapper[data-mobile="false"] .dx-sidebar-desktop[data-side="right"] .dx-sidebar-footer .dx-sidebar-dropdown-menu-content {
+[data-mobile="false"] .dx-sidebar-desktop[data-side="right"] .dx-sidebar-footer .dx-sidebar-dropdown-menu-content {
   margin-right: 0.5rem;
   margin-bottom: 0;
   inset: auto 100% 0 auto;
@@ -675,9 +675,9 @@
   opacity: 0;
 }
 
-.dx-sidebar-wrapper[data-mobile="false"] .dx-sidebar-menu-item:hover .dx-sidebar-menu-action[data-sidebar="menu-action"][data-show-on-hover="true"],
-.dx-sidebar-wrapper[data-mobile="false"] .dx-sidebar-menu-item:focus-within .dx-sidebar-menu-action[data-sidebar="menu-action"][data-show-on-hover="true"],
-.dx-sidebar-wrapper[data-mobile="false"] .dx-sidebar-menu-action[data-sidebar="menu-action"][data-show-on-hover="true"][data-state="open"] {
+[data-mobile="false"] .dx-sidebar-menu-item:hover .dx-sidebar-menu-action[data-sidebar="menu-action"][data-show-on-hover="true"],
+[data-mobile="false"] .dx-sidebar-menu-item:focus-within .dx-sidebar-menu-action[data-sidebar="menu-action"][data-show-on-hover="true"],
+[data-mobile="false"] .dx-sidebar-menu-action[data-sidebar="menu-action"][data-show-on-hover="true"][data-state="open"] {
   opacity: 1;
 }
 

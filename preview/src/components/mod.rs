@@ -38,7 +38,7 @@ pub fn category_of(name: &str) -> ComponentCategory {
         | "toggle" | "toggle_group" | "select" | "slider" | "calendar" | "date_picker"
         | "color_picker" => ComponentCategory::Forms,
         "navbar" | "sidebar" | "tabs" | "pagination" | "menubar" | "toolbar" | "context_menu"
-        | "dropdown_menu" => ComponentCategory::Navigation,
+        | "dropdown_menu" | "breadcrumb" => ComponentCategory::Navigation,
         "dialog" | "alert_dialog" | "sheet" | "popover" | "tooltip" | "hover_card" => {
             ComponentCategory::Overlays
         }
@@ -175,6 +175,7 @@ examples!(
     aspect_ratio,
     avatar,
     badge,
+    breadcrumb[collapsed],
     button[size, icon],
     calendar[simple, internationalized, range, multi_month, unavailable_dates],
     card,

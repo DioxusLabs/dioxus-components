@@ -1,0 +1,13 @@
+{
+  "name": "breadcrumb",
+  "description": "A linked path to the current page with collapsible ancestors.",
+  "authors": [],
+  "exclude": ["variants", "docs.md", "component.json"],
+  "cargoDependencies": [
+    {
+      "name": "dioxus-primitives",
+      "git": "https://github.com/DioxusLabs/components"
+    }
+  ],
+  "globalAssets": ["../../../assets/dx-components-theme.css"]
+}

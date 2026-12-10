@@ -1,0 +1,102 @@
+.dx-breadcrumb-list,
+.dx-breadcrumb-panel ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dx-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--secondary-color-3);
+  font-size: 0.875rem;
+  gap: 0.375rem 0.625rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dx-breadcrumb-list > li {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.dx-breadcrumb-list > li + li::before {
+  width: 0.35rem;
+  height: 0.35rem;
+  flex: none;
+  border-block-start: 1px solid currentcolor;
+  border-inline-end: 1px solid currentcolor;
+  content: "";
+  rotate: 45deg;
+}
+
+.dx-breadcrumb-list:dir(rtl) > li + li::before {
+  rotate: -45deg;
+}
+
+.dx-breadcrumb-list a {
+  border-radius: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.dx-breadcrumb-list a:hover,
+.dx-breadcrumb-list [aria-current="page"] {
+  color: var(--secondary-color-1);
+}
+
+.dx-breadcrumb-overflow {
+  position: relative;
+}
+
+.dx-breadcrumb-overflow button {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.25rem;
+  place-items: center;
+}
+
+.dx-breadcrumb-overflow button:hover,
+.dx-breadcrumb-panel a:hover,
+.dx-breadcrumb-panel a:focus-visible {
+  background: var(--primary-color-5);
+  color: var(--secondary-color-1);
+}
+
+.dx-breadcrumb-list :focus-visible {
+  outline: 2px solid var(--focused-border-color);
+  outline-offset: 2px;
+}
+
+.dx-breadcrumb-panel {
+  position: absolute;
+  z-index: 10;
+  overflow: auto;
+  width: max-content;
+  max-width: min(16rem, 75vw);
+  max-height: 50vh;
+  padding: 0.25rem;
+  border: 1px solid var(--primary-color-6);
+  border-radius: 0.5rem;
+  background: var(--primary-color);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 12%);
+  color: var(--secondary-color-2);
+  inset-block-start: calc(100% + 0.25rem);
+  inset-inline-start: 0;
+}
+
+.dx-breadcrumb-panel a {
+  display: block;
+  padding: 0.375rem 0.625rem;
+}

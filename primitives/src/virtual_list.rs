@@ -4,9 +4,9 @@ use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::Duration;
 
-use dioxus::html::geometry::PixelsVector2D;
-use dioxus::html::EventsExtension;
-use dioxus::prelude::*;
+use dioxus_core::html::geometry::PixelsVector2D;
+use dioxus_core::html::EventsExtension;
+use dioxus_core::prelude::*;
 use dioxus_timers::sleep;
 use dioxus_vdom::Task;
 

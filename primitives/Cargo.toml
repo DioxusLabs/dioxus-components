@@ -34,7 +34,7 @@ dioxus.workspace = true
 dioxus-ssr.workspace = true
 
 [features]
-default = ["router"]
+default = ["router", "fullstack"]
 router = ["dep:dioxus-router"]
 fullstack = ["dep:dioxus-fullstack-core"]
 web = ["time/wasm-bindgen"]

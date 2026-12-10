@@ -6,8 +6,7 @@
   "cargoDependencies": [
     {
       "name": "dioxus-primitives",
-      "git": "https://github.com/DioxusLabs/components",
-      "features": ["router"]
+      "git": "https://github.com/DioxusLabs/components"
     },
     {
       "name": "dioxus-icons",

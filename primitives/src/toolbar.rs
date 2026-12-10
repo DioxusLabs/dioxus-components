@@ -1,7 +1,7 @@
 //! Defines the [`Toolbar`] component and its sub-components, which provide a container to group related buttons and controls with keyboard navigation.
 
 use crate::collection::{collection_item, use_collection_provider, use_item, CollectionState};
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 #[derive(Clone, Copy)]
 struct ToolbarCtx {

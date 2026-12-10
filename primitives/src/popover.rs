@@ -1,7 +1,7 @@
 //! Defines the [`PopoverRoot`] component and its sub-components.
 
-use dioxus::document;
-use dioxus::prelude::*;
+use dioxus_core::document;
+use dioxus_core::prelude::*;
 
 use crate::{
     use_animated_open, use_controlled, use_global_escape_listener, use_id_or, use_outside_dismiss,

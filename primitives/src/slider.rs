@@ -3,7 +3,7 @@
 
 use crate::move_interaction::{use_move_interaction, MoveEvent};
 use crate::use_controlled;
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 use std::ops::Range;
 use std::rc::Rc;
 

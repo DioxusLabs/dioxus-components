@@ -1,6 +1,6 @@
 //! SelectTrigger component implementation.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use super::super::context::SelectContext;
 

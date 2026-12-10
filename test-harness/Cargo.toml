@@ -8,7 +8,7 @@ edition = "2021"
 
 [dependencies]
 dioxus.workspace = true
-dioxus-primitives = { workspace = true, features = ["router"] }
+dioxus-primitives = { workspace = true }
 
 [features]
 default = ["web"]

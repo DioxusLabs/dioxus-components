@@ -5,7 +5,7 @@ use crate::{
     toggle::Toggle,
     use_controlled,
 };
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 use std::collections::HashSet;
 
 // Todo: docs, test controlled version

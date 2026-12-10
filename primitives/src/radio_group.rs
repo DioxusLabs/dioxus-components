@@ -8,7 +8,7 @@ use crate::{
     },
     use_controlled, use_effect_with_cleanup,
 };
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 #[derive(Clone, Copy)]
 struct RadioGroupCtx {

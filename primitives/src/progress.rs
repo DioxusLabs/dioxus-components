@@ -1,6 +1,6 @@
 //! Defines the [`Progress`] component and its sub-components.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 /// The props for the [`Progress`] component.
 #[derive(Props, Clone, PartialEq)]

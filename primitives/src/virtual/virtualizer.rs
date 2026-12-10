@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::ops::Range;
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use super::types::{Key, VirtualItem};
 use super::utils::{default_range_extractor, find_nearest_binary_search};

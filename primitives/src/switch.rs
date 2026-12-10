@@ -1,7 +1,7 @@
 //! Defines the [`Switch`] component and its sub-components.
 
 use crate::use_controlled;
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 use std::rc::Rc;
 
 /// The props for the [`Switch`] component.

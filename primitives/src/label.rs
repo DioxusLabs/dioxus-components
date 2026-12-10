@@ -1,6 +1,6 @@
 //! Defines the [`Label`] component
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 /// The props for the [`Label`] component
 #[derive(Props, Clone, PartialEq)]

@@ -1,9 +1,9 @@
-use dioxus::html::geometry::euclid::Rect;
-use dioxus::html::geometry::euclid::Vector2D;
-use dioxus::html::geometry::ClientPoint;
-use dioxus::html::geometry::Pixels;
-use dioxus::html::input_data::MouseButton;
-use dioxus::prelude::*;
+use dioxus_core::html::geometry::euclid::Rect;
+use dioxus_core::html::geometry::euclid::Vector2D;
+use dioxus_core::html::geometry::ClientPoint;
+use dioxus_core::html::geometry::Pixels;
+use dioxus_core::html::input_data::MouseButton;
+use dioxus_core::prelude::*;
 use std::rc::Rc;
 
 /// Keyboard modifier state attached to a move event.
@@ -201,7 +201,7 @@ impl MoveInteraction {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use dioxus::html::{Code, HasKeyboardData, Location, Modifiers, ModifiersInteraction};
+    use dioxus_core::html::{Code, HasKeyboardData, Location, Modifiers, ModifiersInteraction};
     use std::rc::Rc;
 
     struct TestKeyboardData {

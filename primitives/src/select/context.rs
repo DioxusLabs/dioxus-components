@@ -1,6 +1,6 @@
 //! Context types and implementations for the select component.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 use dioxus_timers::sleep;
 use dioxus_vdom::Task;
 

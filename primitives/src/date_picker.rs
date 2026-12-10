@@ -10,7 +10,7 @@ use crate::{
 };
 use dioxus_vdom::Properties;
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 use num_integer::Integer;
 use std::{fmt::Display, str::FromStr};
 use time::{macros::date, Date, Month, OffsetDateTime, Weekday};

@@ -1,6 +1,6 @@
 //! Defines the [`Avatar`] component and its subcomponents, which manage user profile images with fallback options.
 
-use dioxus::{document, prelude::*};
+use dioxus_core::{document, prelude::*};
 
 use crate::{use_id_or, use_unique_id};
 

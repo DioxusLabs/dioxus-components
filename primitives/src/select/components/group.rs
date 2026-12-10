@@ -1,7 +1,7 @@
 //! SelectGroup and SelectGroupLabel component implementations.
 
 use crate::{listbox::ListboxContext, use_effect, use_id_or, use_unique_id};
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use super::super::context::{SelectContext, SelectGroupContext};
 

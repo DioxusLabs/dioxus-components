@@ -21,6 +21,13 @@ manganis = "=0.8.0-alpha.4"
 tracing = { version = "0.1", features = ["std"] }
 
 [profile.release]
+opt-level = 2
+debug = "line-tables-only"
+lto = false
+incremental = true
+
+[profile.production]
+inherits = "release"
 opt-level = "z"
 debug = false
 lto = true

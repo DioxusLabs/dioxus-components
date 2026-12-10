@@ -34,3 +34,51 @@ debug = 0
 [profile.dev.build-override]
 opt-level = 3
 codegen-units = 1
+
+[patch.crates-io]
+const-array-vec = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+const-serialize = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+const-serialize-macro = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-asset-resolver = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-cli-config = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-config-macro = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-config-macros = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-core = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-desktop = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-devtools = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-devtools-types = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-document = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-fullstack = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-fullstack-core = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-fullstack-macro = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-history = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-hooks = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-html = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-html-internal-macro = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-interpreter-js = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-liveview = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-logger = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-native = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-native-dom = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-router = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-router-macro = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-rsx = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-server = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-signals = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-ssr = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-stores = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-stores-macro = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-timers = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-vdom = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-vdom-macro = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-vdom-template = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dioxus-web = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+dx-env = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+generational-box = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+lazy-js-bundle = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+manganis = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+manganis-core = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+manganis-macro = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+subsecond = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }
+subsecond-types = { git = "https://github.com/DioxusLabs/dioxus", branch = "blitz" }

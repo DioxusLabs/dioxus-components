@@ -370,13 +370,14 @@ pub fn AccordionContent(props: AccordionContentProps) -> Element {
     let ctx: AccordionContext = use_context();
     let open = use_memo(move || ctx.is_open(item.id));
 
-    let render_element = use_animated_open(id, open);
+    let animated = use_animated_open(open);
 
     rsx! {
-        if render_element() {
+        if animated.render() {
             div {
                 id: id,
                 "data-open": open,
+                onmounted: move |evt| animated.onmounted(evt.data()),
                 ..props.attributes,
 
                 {props.children}

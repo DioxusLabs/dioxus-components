@@ -129,18 +129,19 @@ pub fn DialogRoot(props: DialogRootProps) -> Element {
         dialog_describedby,
     });
 
-    let render = use_animated_open(id, open);
+    let animated = use_animated_open(open);
 
     rsx! {
         document::Script {
             src: FOCUS_TRAP_JS,
             defer: true
         }
-        if render() {
+        if animated.render() {
             div {
                 id,
                 aria_hidden: (!open()).then_some("true"),
                 "data-state": if open() { "open" } else { "closed" },
+                onmounted: move |evt| animated.onmounted(evt.data()),
                 ..props.attributes,
                 {props.children}
             }

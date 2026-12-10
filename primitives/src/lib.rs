@@ -234,45 +234,56 @@ fn use_outside_dismiss(
     });
 }
 
-fn use_animated_open(
-    id: impl Readable<Target = String> + Copy + 'static,
-    open: impl Readable<Target = bool> + Copy + 'static,
-) -> impl Fn() -> bool + Copy {
-    let animating = use_signal(|| false);
+#[derive(Clone, Copy)]
+pub(crate) struct AnimatedOpen {
+    render: Signal<bool>,
+    mounted: Signal<Option<Rc<MountedData>>>,
+}
 
-    // Show in dom is a few frames behind the open signal to allow for the animation to start.
-    // If it does start, we wait for the animation to finish before showing removing the element from the DOM.
+impl AnimatedOpen {
+    pub(crate) fn render(&self) -> bool {
+        (self.render)()
+    }
+
+    pub(crate) fn onmounted(&self, data: Rc<MountedData>) {
+        let mut mounted = self.mounted;
+        mounted.set(Some(data));
+    }
+}
+
+fn use_animated_open(open: impl Readable<Target = bool> + Copy + 'static) -> AnimatedOpen {
+    // Show in dom stays true while an exit animation is running, and flips false once it settles.
     let mut show_in_dom = use_signal(|| false);
+    let mut mounted: Signal<Option<Rc<MountedData>>> = use_signal(|| None);
+    let mut generation = use_hook(|| CopyValue::new(0u64));
 
     use_effect(move || {
+        let current_gen = generation.with_mut(|g| {
+            *g = g.wrapping_add(1);
+            *g
+        });
         if open.cloned() {
             show_in_dom.set(true);
         } else {
+            let element = mounted.peek().clone();
             spawn(async move {
-                let id = id.cloned();
-                let mut eval = document::eval(
-                    "const id = await dioxus.recv();
-                    const element = document.getElementById(id);
-                    if (element && element.getAnimations().length > 0) {
-                        Promise.all(element.getAnimations().map((animation) => animation.finished.catch(() => {}))).then(() => {
-                            dioxus.send(true);
-                        });
-                    } else {
-                        dioxus.send(true);
-                    }"
-                );
-                let _ = eval.send(id);
-                _ = eval.recv::<bool>().await;
+                if let Some(element) = element {
+                    let _ = element.await_all_animations().await;
+                }
                 // The element may have been reopened while we waited for the exit
-                // animation. Only hide it if it is still closed.
-                if !open.cloned() {
+                // animation. Only hide it if it is still closed and no newer transition started.
+                if !open.cloned() && generation() == current_gen {
                     show_in_dom.set(false);
+                    mounted.set(None);
                 }
             });
         }
     });
 
-    move || show_in_dom() || animating()
+    AnimatedOpen {
+        render: show_in_dom,
+        mounted,
+    }
 }
 
 /// The side where the content will be displayed relative to the trigger

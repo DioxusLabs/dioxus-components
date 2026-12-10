@@ -158,7 +158,11 @@ pub fn SelectList(props: SelectListProps) -> Element {
                 // Data attributes
                 "data-state": if open() { "open" } else { "closed" },
 
-                onmounted: move |evt| listbox_ref.set(Some(evt.data())),
+                onmounted: move |evt| {
+                    let data = evt.data();
+                    listbox_ref.set(Some(data.clone()));
+                    listbox.onmounted(data);
+                },
                 onkeydown,
                 onblur: move |_| {
                     if focused() {

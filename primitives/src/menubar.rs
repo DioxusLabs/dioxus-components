@@ -518,15 +518,18 @@ pub fn MenubarContent(props: MenubarContentProps) -> Element {
     let unique_id = use_unique_id();
     let id = use_id_or(unique_id, props.id);
 
-    let render = use_animated_open(id, menu_ctx.is_open);
-    use_deferred_collection_focus(menu_ctx.focus, menu_ctx.initial_focus, render);
+    let animated = use_animated_open(menu_ctx.is_open);
+    use_deferred_collection_focus(menu_ctx.focus, menu_ctx.initial_focus, move || {
+        animated.render()
+    });
 
     rsx! {
-        if render() {
+        if animated.render() {
             div {
                 id,
                 role: "menu",
                 "data-state": if (menu_ctx.is_open)() { "open" } else { "closed" },
+                onmounted: move |evt| animated.onmounted(evt.data()),
                 ..props.attributes,
                 {props.children}
             }

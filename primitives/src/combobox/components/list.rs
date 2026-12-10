@@ -35,6 +35,7 @@ pub fn ComboboxList(props: ComboboxListProps) -> Element {
                 id: listbox.id,
                 role: "listbox",
                 "data-state": if open() { "open" } else { "closed" },
+                onmounted: move |evt| listbox.onmounted(evt.data()),
                 onpointerdown: move |event| {
                     event.prevent_default();
                 },

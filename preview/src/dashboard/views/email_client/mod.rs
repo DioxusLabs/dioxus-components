@@ -4,7 +4,6 @@ use crate::components::input::Input;
 use crate::components::separator::Separator;
 use crate::components::sidebar::{SidebarInset, SidebarProvider, SidebarTrigger};
 use crate::components::toast::ToastProvider;
-use crate::theme::DarkModeToggle;
 
 mod avatars;
 mod compose;
@@ -56,7 +55,6 @@ pub fn EmailClient() -> Element {
                             },
                             placeholder: "Search mail, people, attachments…",
                         }
-                        DarkModeToggle {}
                     }
 
                     main { class: if read_open { "ec-main ec-reading" } else { "ec-main" },

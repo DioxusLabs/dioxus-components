@@ -1,4 +1,4 @@
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 fn main() {
     let out_dir = std::env::var("OUT_DIR").unwrap();

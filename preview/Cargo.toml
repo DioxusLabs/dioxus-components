@@ -21,7 +21,7 @@ web-time = "1"
 
 
 [build-dependencies]
-dioxus = { workspace = true }
+dioxus-core.workspace = true
 dioxus-code = { workspace = true, features = ["runtime", "lang-css"] }
 dioxus-ssr.workspace = true
 pulldown-cmark = "0.13.0"

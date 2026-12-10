@@ -6,8 +6,8 @@ use crate::{
     collection::{collection_item, use_collection_provider, use_item, CollectionState},
     merge_attributes, use_animated_open, use_controlled, use_id_or, use_unique_id,
 };
-use dioxus::prelude::*;
 use dioxus_attributes::attributes;
+use dioxus_core::prelude::*;
 
 #[derive(Clone, Copy)]
 struct DropdownMenuContext {

@@ -1,6 +1,6 @@
 //! Defines the [`TagGroup`] and [`TagGroupMulti`] components and their sub-components.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use crate::{
     collection::{collection_item, use_collection_provider, use_item, CollectionState},

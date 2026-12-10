@@ -1,9 +1,9 @@
 //! Defines the [`ColorPicker`] component and its sub-components.
 
 use crate::move_interaction::{use_move_interaction, MoveEvent};
-use dioxus::html::geometry::euclid::Size2D;
-use dioxus::html::geometry::{ClientPoint, PixelsSize};
-use dioxus::prelude::*;
+use dioxus_core::html::geometry::euclid::Size2D;
+use dioxus_core::html::geometry::{ClientPoint, PixelsSize};
+use dioxus_core::prelude::*;
 use palette::{encoding, FromColor, Hsv, RgbHue, Srgb};
 
 use std::rc::Rc;

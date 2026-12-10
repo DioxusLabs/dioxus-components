@@ -1,9 +1,7 @@
 //! Defines the [`Calendar`] component and its sub-components, which provide a calendar interface with date selection and navigation.
 
-use dioxus::{
-    core::{current_scope_id, ScopeId},
-    prelude::*,
-};
+use dioxus_core::prelude::*;
+use dioxus_vdom::current_scope_id;
 use std::{
     collections::HashSet,
     fmt::{self, Display},

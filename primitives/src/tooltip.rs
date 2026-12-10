@@ -4,8 +4,8 @@ use crate::{
     merge_attributes, use_animated_open, use_controlled, use_id_or, use_unique_id, ContentAlign,
     ContentSide,
 };
-use dioxus::prelude::*;
 use dioxus_attributes::attributes;
+use dioxus_core::prelude::*;
 
 #[derive(Clone, Copy)]
 struct TooltipCtx {

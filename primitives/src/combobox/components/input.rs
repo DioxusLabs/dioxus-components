@@ -1,6 +1,6 @@
 //! Combobox input component.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use super::super::context::ComboboxContext;
 use crate::{use_id_or, use_unique_id};

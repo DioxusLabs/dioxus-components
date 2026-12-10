@@ -4,7 +4,7 @@ use crate::{
     collection::{collection_item, use_collection_provider, use_item, CollectionState},
     use_controlled, use_id_or, use_unique_id,
 };
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 #[derive(Clone, Copy)]
 struct TabsContext {

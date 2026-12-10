@@ -1,7 +1,7 @@
 //! SelectList component implementation.
 
 use crate::{listbox::use_listbox_container, use_effect};
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use super::super::context::SelectContext;
 

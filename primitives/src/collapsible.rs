@@ -1,8 +1,8 @@
 //! Defines the [`Collapsible`] component and its sub-components.
 
 use crate::{merge_attributes, use_controlled, use_id_or, use_unique_id};
-use dioxus::prelude::*;
 use dioxus_attributes::attributes;
+use dioxus_core::prelude::*;
 
 // TODO: more docs
 

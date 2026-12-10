@@ -2,7 +2,7 @@
 
 use std::rc::Rc;
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use crate::use_effect_cleanup;
 

@@ -2,8 +2,8 @@
 
 use crate::use_global_escape_listener;
 use crate::{use_animated_open, use_id_or, use_unique_id, FOCUS_TRAP_JS};
-use dioxus::document;
-use dioxus::prelude::*;
+use dioxus_core::document;
+use dioxus_core::prelude::*;
 
 #[derive(Clone)]
 struct AlertDialogCtx {

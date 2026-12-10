@@ -7,7 +7,8 @@ use crate::{
     },
     use_animated_open, use_id_or, use_unique_id,
 };
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
+use dioxus_router::{navigator, Link, NavigationTarget};
 
 #[derive(Clone, Copy)]
 struct NavbarContext {

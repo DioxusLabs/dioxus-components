@@ -4,7 +4,7 @@ use crate::{
     portal::{use_portal, PortalIn, PortalOut},
     use_global_keydown_listener, use_unique_id,
 };
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 use dioxus_timers::use_timeout;
 use std::collections::VecDeque;
 use std::time::Duration;
@@ -762,7 +762,7 @@ pub fn consume_toast() -> Toasts {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use dioxus::html::{
+    use dioxus_core::html::{
         geometry::{ClientPoint, ElementPoint, PagePoint, ScreenPoint},
         input_data::{MouseButton, MouseButtonSet},
         HasMouseData, InteractionElementOffset, InteractionLocation, ModifiersInteraction,

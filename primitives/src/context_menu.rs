@@ -6,7 +6,7 @@ use crate::{
     use_animated_open, use_controlled, use_effect_with_cleanup, use_id_or, use_outside_dismiss,
     use_unique_id,
 };
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 use dioxus_timers::sleep;
 use dioxus_vdom::Task;
 use std::time::Duration;
@@ -24,7 +24,7 @@ const LONG_PRESS_MOVE_TOLERANCE_SQ: f64 = 100.0;
 /// there — it would double-count the pan offset and shift the menu by 2× the
 /// pan distance.
 async fn visual_viewport_offset() -> (f64, f64) {
-    let mut eval = dioxus::document::eval(
+    let mut eval = dioxus_core::document::eval(
         "const vv = window.visualViewport; \
          const ua = navigator.userAgent; \
          const isWebKit = ua.includes('AppleWebKit') && !ua.includes('Chrome'); \
@@ -468,7 +468,7 @@ pub fn ContextMenuContent(props: ContextMenuContentProps) -> Element {
             return Box::new(|| {}) as Box<dyn FnOnce()>;
         }
         let root = ctx.root_id;
-        let eval = dioxus::document::eval(
+        let eval = dioxus_core::document::eval(
             "const id = await dioxus.recv(); \
              const f = (e) => { \
                  const r = document.getElementById(id); \

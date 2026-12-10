@@ -3,7 +3,7 @@
 use crate::{
     use_animated_open, use_controlled, use_id_or, use_unique_id, ContentAlign, ContentSide,
 };
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 #[derive(Clone)]
 struct HoverCardCtx {

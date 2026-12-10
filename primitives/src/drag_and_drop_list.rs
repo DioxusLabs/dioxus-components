@@ -1,6 +1,6 @@
 //! Defines the [`DragAndDropList`] component and its sub-components.
 use crate::collection::{collection_item, use_collection_provider, use_item, CollectionState};
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum DropPosition {

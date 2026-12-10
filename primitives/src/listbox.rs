@@ -1,6 +1,6 @@
 //! Shared listbox popup hooks.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use crate::{
     selectable::SelectableContext,

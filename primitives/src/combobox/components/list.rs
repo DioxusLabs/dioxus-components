@@ -1,6 +1,6 @@
 //! ComboboxList component.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use super::super::context::ComboboxContext;
 use crate::listbox::use_listbox_container;

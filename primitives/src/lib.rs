@@ -5,10 +5,11 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use dioxus::prelude::*;
-use dioxus::prelude::{asset, manganis, Asset};
+use dioxus_config_macro::client;
+use dioxus_core::prelude::*;
 use dioxus_vdom::AttributeValue::Text;
 use dioxus_vdom::{current_scope_id, use_drop};
+use manganis::{asset, Asset};
 use time::OffsetDateTime;
 
 pub use dioxus_attributes;
@@ -69,10 +70,9 @@ fn use_unique_id() -> Signal<String> {
         id_str
     });
 
-    fullstack! {
-        let server_id = dioxus::prelude::use_server_cached(move || {
-            initial_value.clone()
-        });
+    #[cfg(feature = "fullstack")]
+    {
+        let server_id = dioxus_fullstack_core::use_server_cached(move || initial_value.clone());
         initial_value = server_id;
     }
     use_signal(|| initial_value)
@@ -256,7 +256,7 @@ fn use_animated_open(
         } else {
             spawn(async move {
                 let id = id.cloned();
-                let mut eval = dioxus::document::eval(
+                let mut eval = document::eval(
                     "const id = await dioxus.recv();
                     const element = document.getElementById(id);
                     if (element && element.getAnimations().length > 0) {

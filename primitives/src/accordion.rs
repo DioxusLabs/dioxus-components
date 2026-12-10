@@ -2,7 +2,7 @@
 
 use crate::collection::{collection_item, use_item, CollectionOptions, CollectionState};
 use crate::{use_animated_open, use_id_or, use_unique_id};
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 // TODO: controlled version
 // TODO: rewrite this to use collapsible

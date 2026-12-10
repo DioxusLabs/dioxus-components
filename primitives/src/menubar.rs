@@ -1,6 +1,6 @@
 //! Defines the [`Menubar`] component and its sub-components.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use crate::{
     collection::{

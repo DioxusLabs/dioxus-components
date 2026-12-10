@@ -11,7 +11,7 @@ Each component lives in `src/components/<name>/` as a `component.rs`, a scoped `
 
 ```toml
 [dependencies]
-dioxus-components = { git = "https://github.com/DioxusLabs/components", branch = "v0.8" }
+dioxus-components = { git = "https://github.com/DioxusLabs/components" }
 ```
 
 Include the theme stylesheet once at the root of your app, then use any component:

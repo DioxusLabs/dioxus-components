@@ -1623,6 +1623,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "dioxus-components"
+version = "0.0.1"
+dependencies = [
+ "dioxus",
+ "dioxus-icons",
+ "dioxus-primitives",
+ "dioxus-ssr",
+ "palette",
+ "time",
+]
+
+[[package]]
 name = "dioxus-config-macro"
 version = "0.8.0-alpha.4"
 source = "git+https://github.com/DioxusLabs/dioxus?rev=de8bcf93bf092a485aec3b100c499d9205501e5b#de8bcf93bf092a485aec3b100c499d9205501e5b"
@@ -5773,6 +5785,7 @@ version = "0.1.0"
 dependencies = [
  "dioxus",
  "dioxus-code",
+ "dioxus-components",
  "dioxus-core",
  "dioxus-i18n",
  "dioxus-icons",

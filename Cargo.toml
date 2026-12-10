@@ -26,6 +26,9 @@ debug = "line-tables-only"
 lto = false
 incremental = true
 
+[profile.release.build-override]
+opt-level = 3
+
 [profile.production]
 inherits = "release"
 opt-level = "z"
@@ -40,7 +43,6 @@ debug = 0
 
 [profile.dev.build-override]
 opt-level = 3
-codegen-units = 1
 
 [patch.crates-io]
 const-array-vec = { git = "https://github.com/DioxusLabs/dioxus", rev = "de8bcf93bf092a485aec3b100c499d9205501e5b" }

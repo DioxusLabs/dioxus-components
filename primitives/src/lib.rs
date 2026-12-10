@@ -34,7 +34,6 @@ pub mod label;
 mod listbox;
 pub mod menubar;
 mod move_interaction;
-#[cfg(feature = "router")]
 pub mod navbar;
 pub mod popover;
 mod portal;
@@ -63,18 +62,13 @@ pub(crate) const FOCUS_TRAP_JS: Asset = asset!("/src/js/focus-trap.js");
 fn use_unique_id() -> Signal<String> {
     static NEXT_ID: AtomicUsize = AtomicUsize::new(0);
 
-    #[allow(unused_mut)]
-    let mut initial_value = use_hook(|| {
+    let initial_value = use_hook(|| {
         let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
         let id_str = format!("dxc-{id}");
         id_str
     });
 
-    #[cfg(feature = "fullstack")]
-    {
-        let server_id = dioxus_fullstack_core::use_server_cached(move || initial_value.clone());
-        initial_value = server_id;
-    }
+    let initial_value = dioxus_fullstack_core::use_server_cached(move || initial_value.clone());
     use_signal(|| initial_value)
 }
 

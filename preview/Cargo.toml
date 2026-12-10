@@ -33,6 +33,6 @@ dioxus-ssr.workspace = true
 [features]
 web = ["dioxus/web", "dioxus-primitives/web"]
 desktop = ["dioxus/desktop"]
-fullstack = ["dioxus/fullstack", "dioxus-primitives/fullstack"]
+fullstack = ["dioxus/fullstack"]
 server = ["dioxus/server", "dioxus/fullstack"]
 native = ["dioxus/native"]

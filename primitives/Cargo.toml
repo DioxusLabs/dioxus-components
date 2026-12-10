@@ -15,8 +15,8 @@ repository = "https://github.com/DioxusLabs/components"
 dioxus-attributes = { path = "../dioxus-attributes" }
 dioxus-config-macro.workspace = true
 dioxus-core = { workspace = true, features = ["manganis_08"] }
-dioxus-fullstack-core = { workspace = true, optional = true }
-dioxus-router = { workspace = true, optional = true }
+dioxus-fullstack-core.workspace = true
+dioxus-router.workspace = true
 dioxus-timers.workspace = true
 dioxus-vdom.workspace = true
 manganis.workspace = true
@@ -34,7 +34,5 @@ dioxus.workspace = true
 dioxus-ssr.workspace = true
 
 [features]
-default = ["router", "fullstack"]
-router = ["dep:dioxus-router"]
-fullstack = ["dep:dioxus-fullstack-core"]
+default = []
 web = ["time/wasm-bindgen"]

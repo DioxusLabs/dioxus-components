@@ -32,9 +32,8 @@ pub fn Select<T: Clone + PartialEq + 'static>(props: SelectProps<T>) -> Element 
                 class: Styles::dx_select_trigger,
                 select::SelectValue {}
                 ChevronDown {
-                    class: "dx-select-expand-icon",
+                    class: format!("{} dx-select-expand-icon", Styles::dx_select_expand_icon),
                     size: "20px",
-                    stroke: "var(--primary-color-7)",
                 }
             }
             select::SelectList {
@@ -67,9 +66,8 @@ pub fn SelectMulti<T: Clone + PartialEq + 'static>(props: SelectMultiProps<T>) -
                 class: Styles::dx_select_trigger,
                 select::SelectValue {}
                 ChevronDown {
-                    class: "dx-select-expand-icon",
+                    class: format!("{} dx-select-expand-icon", Styles::dx_select_expand_icon),
                     size: "20px",
-                    stroke: "var(--primary-color-7)",
                 }
             }
             select::SelectList {
@@ -112,8 +110,8 @@ pub fn SelectOption<T: Clone + PartialEq + 'static>(props: SelectOptionProps<T>)
             {props.children}
             select::SelectItemIndicator {
                 Check {
+                    class: Styles::dx_select_check_icon,
                     size: "1rem",
-                    stroke: "var(--secondary-color-5)",
                 }
             }
         }

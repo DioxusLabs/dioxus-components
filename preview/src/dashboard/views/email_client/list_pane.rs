@@ -98,9 +98,11 @@ pub(super) fn ListPane(
                             span { class: "ec-filter-count", "{tags.len()}" }
                         }
                         ChevronDown {
-                            class: "dx-select-expand-icon",
+                            class: format!(
+                                "{} dx-select-expand-icon",
+                                SelectStyles::dx_select_expand_icon,
+                            ),
                             size: "20px",
-                            stroke: "var(--primary-color-7)",
                         }
                     }
                     primitive_select::SelectList {
@@ -118,8 +120,8 @@ pub(super) fn ListPane(
                                     {tag.label()}
                                     primitive_select::SelectItemIndicator {
                                         Check {
+                                            class: SelectStyles::dx_select_check_icon,
                                             size: "1rem",
-                                            stroke: "var(--secondary-color-5)",
                                         }
                                     }
                                 }

@@ -13,8 +13,9 @@ use dioxus_timers::sleep;
 use dioxus_vdom::Task;
 
 use crate::r#virtual::{
-    compute_measurements, get_total_size, get_virtual_items, resize_item, set_scroll_offset,
-    set_viewport_size, types::VirtualItem, VirtualizerState, VirtualizerStateStoreExt,
+    cache_item_sizes, compute_measurements, get_total_size, get_virtual_items, scroll_anchor,
+    set_scroll_offset, set_viewport_size, types::VirtualItem, VirtualizerState,
+    VirtualizerStateStoreExt,
 };
 
 const SCROLL_IDLE: Duration = Duration::from_millis(600);
@@ -98,10 +99,8 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
         viewport_size: initial_viewport_size(),
         is_scrolling: false,
         item_size_cache: HashMap::new(),
-        scroll_adjustments: 0,
         stable_total_size: None,
         stable_measurement_count: None,
-        deferred_adjustments: 0,
     });
 
     // Measurements as a memo — recomputes when count or item_size_cache change.
@@ -131,6 +130,27 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
             set_viewport_size(&state, container.min(window));
         }
     });
+
+    let row_measurements = use_coroutine(
+        move |mut pending: UnboundedReceiver<(usize, u32)>| async move {
+            while let Ok(first) = pending.recv().await {
+                let mounted = container.peek().clone();
+                let Some(mounted) = mounted else {
+                    continue;
+                };
+                let stored_offset = *state.scroll_offset().peek();
+                let offset = mounted.get_scroll_offset().await.ok();
+                let current_offset = *state.scroll_offset().peek();
+                let offset = offset.filter(|offset| {
+                    stored_offset == current_offset || offset.y.round() as u32 == current_offset
+                });
+                let sizes: HashMap<_, _> = std::iter::once(first)
+                    .chain(std::iter::from_fn(|| pending.try_recv().ok()))
+                    .collect();
+                measure_rows(state, measurements, &mounted, offset, sizes).await;
+            }
+        },
+    );
 
     let m = measurements.read();
     let virtual_items = get_virtual_items(&state, &m, buffer());
@@ -174,17 +194,13 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
                     sleep(SCROLL_IDLE).await;
                     idle_task.set(None);
                     let current = *state.scroll_offset().peek();
-                    let correction = set_scroll_offset(&state, &measurements.peek(), current, false);
-                    let mounted = container.peek().clone();
-                    if let (Some(mounted), Some(delta)) = (mounted, correction) {
-                        apply_scroll_correction(state, &mounted, delta).await;
-                    }
+                    set_scroll_offset(&state, &measurements.peek(), current, false);
                 })));
             },
             ..attributes,
 
             div {
-                style: "position: relative; height:{canvas_height}px; width: 100%;",
+                style: "position: relative; height:{canvas_height}px; width: 100%; overflow-anchor:none;",
                 div {
                     style: "position: absolute; inset: 0 auto auto 0; width: 100%; transform: translateY({top_offset}px); will-change: transform;",
                     {virtual_items.iter().map(move |item| {
@@ -197,17 +213,10 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
                                 "data-virtual-index": "{idx}",
                                 "aria-setsize": "{set_size}",
                                 "aria-posinset": "{idx + 1}",
-                                onresize: move |event| async move {
-                                    let Ok(size) = event.data().get_content_box_size() else {
-                                        return;
-                                    };
-                                    let mounted = container.peek().clone();
-                                    if let Some(mounted) = mounted {
+                                onresize: move |event| {
+                                    if let Ok(size) = event.data().get_content_box_size() {
                                         let size = size.height.max(1.0).round() as u32;
-                                        let correction = resize_item(&state, &measurements.peek(), idx, size);
-                                        if let Some(delta) = correction {
-                                            apply_scroll_correction(state, &mounted, delta).await;
-                                        }
+                                        row_measurements.send((idx, size));
                                     }
                                 },
                                 {render_item(idx)}
@@ -246,20 +255,35 @@ fn set_height(mut height: Signal<Option<u32>>, value: f64) {
     }
 }
 
-async fn apply_scroll_correction(
+async fn measure_rows(
     state: Store<VirtualizerState>,
+    measurements: Memo<Vec<VirtualItem>>,
     container: &MountedData,
-    delta: i32,
+    offset: Option<PixelsVector2D>,
+    sizes: impl IntoIterator<Item = (usize, u32)>,
 ) {
-    let current_y = *state.scroll_offset().peek();
-    let target_y = current_y.saturating_add_signed(delta);
-    if let Ok(offset) = container.get_scroll_offset().await {
-        let _ = container
-            .scroll(
-                PixelsVector2D::new(offset.x, f64::from(target_y)),
-                ScrollBehavior::Instant,
-            )
-            .await;
+    let anchor = {
+        let before = measurements.read();
+        let anchor = offset.and_then(|offset| scroll_anchor(&before, offset.y.round() as u32));
+        if !cache_item_sizes(&state, &before, sizes) {
+            return;
+        }
+        anchor
+    };
+    let (Some(offset), Some((index, old_start))) = (offset, anchor) else {
+        return;
+    };
+    let Some(new_start) = measurements.read().get(index).map(VirtualItem::start) else {
+        return;
+    };
+    if old_start == new_start {
+        return;
     }
-    state.scroll_adjustments().set(0);
+    let target_y = offset.y + f64::from(new_start) - f64::from(old_start);
+    let _ = container
+        .scroll(
+            PixelsVector2D::new(offset.x, target_y.max(0.0)),
+            ScrollBehavior::Instant,
+        )
+        .await;
 }

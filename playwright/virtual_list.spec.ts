@@ -263,3 +263,31 @@ test("variable-height rows fill the list after its viewport grows", async ({ pag
     expect(new Set(visible.map((row) => Math.round(row.height))).size).toBeGreaterThan(1);
   }).toPass();
 });
+
+test("multiple resizes above the viewport keep the same row anchored", async ({ page }) => {
+  await page.goto("http://127.0.0.1:8080/component/block/?name=virtual_list&variant=random_heights");
+
+  const container = page.getByRole("list");
+  await expect(container.getByRole("listitem").first()).toBeVisible();
+  await container.evaluate((el) => { el.scrollTop = 900; });
+  await expect.poll(() => container.evaluate((el) => el.scrollTop)).toBeGreaterThan(800);
+
+  const anchor = await container.evaluate((el) => {
+    const viewportTop = el.getBoundingClientRect().top;
+    const rows = Array.from(el.querySelectorAll<HTMLElement>("[data-virtual-index]"));
+    const index = rows.findIndex((row) => row.getBoundingClientRect().bottom > viewportTop);
+    if (index < 2) throw new Error("Expected overscan rows above the viewport");
+
+    const row = rows[index];
+    const anchor = { index: row.dataset.virtualIndex, top: row.getBoundingClientRect().top };
+    for (const previous of rows.slice(index - 2, index)) {
+      previous.style.height = `${previous.getBoundingClientRect().height + 30}px`;
+    }
+    return anchor;
+  });
+
+  const anchoredRow = container.locator(`[data-virtual-index="${anchor.index}"]`);
+  await expect.poll(async () =>
+    Math.abs((await anchoredRow.evaluate((el) => el.getBoundingClientRect().top)) - anchor.top)
+  ).toBeLessThan(6);
+});

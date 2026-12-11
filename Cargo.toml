@@ -58,6 +58,7 @@ const-serialize-macro = { git = "https://github.com/DioxusLabs/dioxus", rev = "d
 dioxus = { git = "https://github.com/DioxusLabs/dioxus", rev = "d2a18ae3dc7a4cf51ed684e074e38590a46334ee" }
 dioxus-asset-resolver = { git = "https://github.com/DioxusLabs/dioxus", rev = "d2a18ae3dc7a4cf51ed684e074e38590a46334ee" }
 dioxus-cli-config = { git = "https://github.com/DioxusLabs/dioxus", rev = "d2a18ae3dc7a4cf51ed684e074e38590a46334ee" }
+dioxus-code = { git = "https://github.com/DioxusLabs/dioxus-code", rev = "f6d170f53218b1cfc1544017785bca58922dd17b" }
 dioxus-config-macro = { git = "https://github.com/DioxusLabs/dioxus", rev = "d2a18ae3dc7a4cf51ed684e074e38590a46334ee" }
 dioxus-config-macros = { git = "https://github.com/DioxusLabs/dioxus", rev = "d2a18ae3dc7a4cf51ed684e074e38590a46334ee" }
 dioxus-core = { git = "https://github.com/DioxusLabs/dioxus", rev = "d2a18ae3dc7a4cf51ed684e074e38590a46334ee" }

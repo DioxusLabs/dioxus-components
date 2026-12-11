@@ -1597,8 +1597,7 @@ dependencies = [
 [[package]]
 name = "dioxus-code"
 version = "0.2.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bd655caeabda989fc96008ee0be3a0a018e6a04e48b82ea079eb6032e09d28b9"
+source = "git+https://github.com/DioxusLabs/dioxus-code?rev=f6d170f53218b1cfc1544017785bca58922dd17b#f6d170f53218b1cfc1544017785bca58922dd17b"
 dependencies = [
  "arborium",
  "arborium-theme",
@@ -1610,8 +1609,7 @@ dependencies = [
 [[package]]
 name = "dioxus-code-macro"
 version = "0.2.0-alpha.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "59ed73c8e7617f09287e6bba4b27ee59a25e0f7924c67545e0e3916e4fbed9e7"
+source = "git+https://github.com/DioxusLabs/dioxus-code?rev=f6d170f53218b1cfc1544017785bca58922dd17b#f6d170f53218b1cfc1544017785bca58922dd17b"
 dependencies = [
  "arborium",
  "arborium-theme",

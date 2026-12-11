@@ -7,6 +7,8 @@ use std::time::Duration;
 use dioxus_core::html::geometry::PixelsVector2D;
 use dioxus_core::html::EventsExtension;
 use dioxus_core::prelude::*;
+#[cfg(not(target_arch = "wasm32"))]
+use dioxus_fullstack_core::FullstackContext;
 use dioxus_timers::sleep;
 use dioxus_vdom::Task;
 
@@ -93,11 +95,7 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
     // Create the Store — only holds mutable shared state
     let state: Store<VirtualizerState> = use_store(|| VirtualizerState {
         scroll_offset: 0,
-        viewport_size: if cfg!(target_arch = "wasm32") {
-            Some(0)
-        } else {
-            None
-        },
+        viewport_size: initial_viewport_size(),
         is_scrolling: false,
         item_size_cache: HashMap::new(),
         scroll_adjustments: 0,
@@ -167,7 +165,6 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
                 if offset == *state.scroll_offset().peek() {
                     return;
                 }
-                set_height(container_height, f64::from(event.data().client_height()));
                 set_scroll_offset(&state, &measurements.peek(), offset, true);
                 let previous_task = idle_task.take();
                 if let Some(previous_task) = previous_task {
@@ -233,6 +230,13 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
             }
         }
     }
+}
+
+fn initial_viewport_size() -> Option<u32> {
+    #[cfg(target_arch = "wasm32")]
+    return Some(0);
+    #[cfg(not(target_arch = "wasm32"))]
+    FullstackContext::current().map(|_| 0)
 }
 
 fn set_height(mut height: Signal<Option<u32>>, value: f64) {

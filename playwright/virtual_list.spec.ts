@@ -4,10 +4,16 @@ test("VirtualList demo styles do not limit the email list height", async ({ page
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("http://127.0.0.1:8080/component/?name=virtual_list&");
   await expect(page.locator(".dx-virtual-list-container").first()).toBeVisible({ timeout: 30000 });
-  const css = await page.locator("style").allTextContents().then((styles) =>
-    styles.filter((style) => style.includes("max-height: 36rem")).join("\n")
+  const cappedSelectors = await page.locator("style").evaluateAll((styles) =>
+    styles.flatMap((style) =>
+      Array.from((style as HTMLStyleElement).sheet?.cssRules ?? [])
+        .filter((rule): rule is CSSStyleRule =>
+          rule instanceof CSSStyleRule && rule.style.maxHeight === "36rem"
+        )
+        .map((rule) => rule.selectorText)
+    )
   );
-  expect(css).toBeTruthy();
+  expect(cappedSelectors).not.toHaveLength(0);
 
   await page.goto("http://127.0.0.1:8080/dashboard/email-client/");
   const list = page.locator(".ec-list-scroll");
@@ -16,10 +22,8 @@ test("VirtualList demo styles do not limit the email list height", async ({ page
     36 * parseFloat(getComputedStyle(document.documentElement).fontSize)
   );
   await expect.poll(() => list.evaluate((el) => el.clientHeight)).toBeGreaterThan(demoHeightCap);
-  const listHeight = await list.evaluate((el) => el.clientHeight);
-  // Retain the demo stylesheet to exercise the same cascade as Native.
-  await page.addStyleTag({ content: css });
-  await expect.poll(() => list.evaluate((el) => el.clientHeight)).toBe(listHeight);
+  // Native can retain the demo CSS after navigation; its height selectors must not match the email list.
+  expect(await list.evaluate((el, selectors) => selectors.some((selector) => el.matches(selector)), cappedSelectors)).toBe(false);
 });
 
 // Helper to run scrollHeight stability test with configurable tolerance

@@ -21,6 +21,7 @@ time = { version = "0.3.44", features = ["std", "macros"] }
 web-time = "1"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+blitz-traits = { git = "https://github.com/DioxusLabs/blitz", rev = "0d1c3fbf2a1c736dff96950c8863483086d708cb", optional = true }
 dirs = { version = "7", optional = true }
 
 [build-dependencies]
@@ -38,4 +39,4 @@ web = ["dioxus/web", "dioxus-primitives/web", "dioxus-components/web"]
 desktop = ["dioxus/desktop"]
 fullstack = ["dioxus/fullstack"]
 server = ["dioxus/server", "dioxus/fullstack"]
-native = ["dioxus/native", "dep:dirs"]
+native = ["dioxus/native", "dep:blitz-traits", "dep:dirs"]

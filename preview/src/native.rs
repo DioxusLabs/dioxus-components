@@ -1,6 +1,8 @@
+use blitz_traits::shell::ShellProvider;
 use dioxus::native::{set_color_scheme, use_color_scheme, ColorScheme};
 use dioxus::prelude::*;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 #[derive(Clone, Copy)]
 pub(crate) struct NativeTheme(Signal<ThemePreference>);
@@ -68,6 +70,15 @@ impl NativeTheme {
     }
 }
 
+pub(crate) fn copy(text: &str) -> bool {
+    let copied = try_consume_context::<Arc<dyn ShellProvider>>()
+        .is_some_and(|shell| shell.set_clipboard_text(text.to_owned()).is_ok());
+    if !copied {
+        tracing::warn!("could not copy preview text");
+    }
+    copied
+}
+
 #[component]
 pub(crate) fn NativeThemeSwitch() -> Element {
     let theme = use_context::<NativeTheme>();
@@ -112,6 +123,29 @@ fn write_theme(path: &Path, preference: ThemePreference) -> std::io::Result<()> 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use blitz_traits::shell::ClipboardError;
+    use std::sync::Mutex;
+
+    #[derive(Default)]
+    struct TestShell(Mutex<String>);
+
+    impl ShellProvider for TestShell {
+        fn set_clipboard_text(&self, text: String) -> Result<(), ClipboardError> {
+            *self.0.lock().unwrap() = text;
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn copy_uses_the_native_shell_provider() {
+        let vdom = VirtualDom::new(VNode::empty);
+        let shell = Arc::new(TestShell::default());
+        vdom.in_scope(ScopeId::ROOT, || {
+            provide_context::<Arc<dyn ShellProvider>>(shell.clone());
+            assert!(copy("preview text"));
+        });
+        assert_eq!(*shell.0.lock().unwrap(), "preview text");
+    }
 
     #[test]
     fn theme_preference_round_trips() -> std::io::Result<()> {

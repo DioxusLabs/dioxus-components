@@ -11,9 +11,9 @@ use dioxus_timers::sleep;
 use dioxus_vdom::Task;
 
 use crate::r#virtual::{
-    cache_item_sizes, clamp_scroll_offset_from_layout, compute_measurements, get_total_size,
-    get_virtual_items, scroll_anchor, set_scroll_offset, set_viewport_size, types::VirtualItem,
-    VirtualizerState, VirtualizerStateStoreExt,
+    cache_item_sizes, compute_measurements, get_total_size, get_virtual_items, scroll_anchor,
+    set_scroll_offset, set_viewport_size, types::VirtualItem, VirtualizerState,
+    VirtualizerStateStoreExt,
 };
 
 const SCROLL_IDLE: Duration = Duration::from_millis(600);
@@ -140,23 +140,6 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
     let top_offset = virtual_items.first().map(|item| item.start()).unwrap_or(0);
     let canvas_height = total_height.max(state.viewport_size().peek().unwrap_or_default());
     let set_size = count.to_string();
-    // Native layout can clamp an element's scroll offset without emitting a scroll event.
-    let canvas_resize = if cfg!(target_arch = "wasm32") {
-        Vec::new()
-    } else {
-        Vec::<Attribute>::new().onresize_with_explicit_closure(move |_| async move {
-            let previous = *state.scroll_offset().peek();
-            if previous == 0 {
-                return;
-            }
-            let mounted = container.peek().clone();
-            if let Some(mounted) = mounted {
-                if let Ok(offset) = mounted.get_scroll_offset().await {
-                    clamp_scroll_offset_from_layout(&state, previous, offset.y.round() as u32);
-                }
-            }
-        })
-    };
 
     rsx! {
         div {
@@ -200,7 +183,6 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
 
             div {
                 style: "position: relative; height:{canvas_height}px; width: 100%; overflow-anchor:none;",
-                ..canvas_resize,
                 div {
                     style: "position: absolute; inset: 0 auto auto 0; width: 100%; transform: translateY({top_offset}px); will-change: transform;",
                     {virtual_items.iter().map(move |item| {
@@ -281,21 +263,11 @@ async fn measure_rows(
             return;
         }
         let target_y = offset.y + f64::from(new_start) - f64::from(old_start);
-        if container
+        let _ = container
             .scroll(
                 PixelsVector2D::new(offset.x, target_y.max(0.0)),
                 ScrollBehavior::Instant,
             )
-            .await
-            .is_ok()
-        {
-            // Blitz does not dispatch a scroll event for programmatic scrolls. Read the
-            // position back because the renderer may clamp the requested offset.
-            if let Ok(actual) = container.get_scroll_offset().await {
-                if *state.scroll_offset().peek() == current_y {
-                    state.scroll_offset().set(actual.y.round() as u32);
-                }
-            }
-        }
+            .await;
     }
 }

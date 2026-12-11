@@ -12,9 +12,14 @@ test("VirtualList demo styles do not limit the email list height", async ({ page
   await page.goto("http://127.0.0.1:8080/dashboard/email-client/");
   const list = page.locator(".ec-list-scroll");
   await expect(list).toBeVisible();
+  const demoHeightCap = await page.evaluate(() =>
+    36 * parseFloat(getComputedStyle(document.documentElement).fontSize)
+  );
+  await expect.poll(() => list.evaluate((el) => el.clientHeight)).toBeGreaterThan(demoHeightCap);
+  const listHeight = await list.evaluate((el) => el.clientHeight);
   // Retain the demo stylesheet to exercise the same cascade as Native.
   await page.addStyleTag({ content: css });
-  await expect.poll(() => list.evaluate((el) => el.clientHeight)).toBeGreaterThan(750);
+  await expect.poll(() => list.evaluate((el) => el.clientHeight)).toBe(listHeight);
 });
 
 // Helper to run scrollHeight stability test with configurable tolerance

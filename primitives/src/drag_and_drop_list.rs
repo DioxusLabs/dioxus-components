@@ -508,6 +508,30 @@ mod pointer_tests {
             assert!(ctx.pointer_drag(1).is_none());
         });
     }
+
+    #[test]
+    fn clipped_instructions_and_live_region_disable_pointer_events() {
+        fn app() -> Element {
+            rsx! {
+                DragAndDropList { items: Vec::new(),
+                    DragAndDropInstructions {}
+                    DragAndDropLiveRegion {}
+                }
+            }
+        }
+
+        let mut dom = VirtualDom::new(app);
+        dom.rebuild_in_place();
+        let html = dioxus_ssr::render(&dom);
+        for attribute in ["id=\"dnd-instructions\"", "role=\"status\""] {
+            let element = html
+                .split('<')
+                .filter_map(|part| part.split_once('>').map(|(tag, _)| tag))
+                .find(|tag| tag.contains(attribute))
+                .unwrap();
+            assert!(element.contains("pointer-events:none;"), "{element}");
+        }
+    }
 }
 
 /// The props for the [`DragAndDropList`] component.

@@ -93,9 +93,9 @@
 
 .dx-item-icon {
   flex-shrink: 0;
-  pointer-events: none;
   margin-right: 6px;
   color: var(--secondary-color-6);
+  pointer-events: none;
   transition: color 150ms ease;
 }
 

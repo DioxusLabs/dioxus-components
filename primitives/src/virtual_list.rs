@@ -131,6 +131,27 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
         }
     });
 
+    let row_measurements = use_coroutine(
+        move |mut pending: UnboundedReceiver<(usize, u32)>| async move {
+            while let Ok(first) = pending.recv().await {
+                let mounted = container.peek().clone();
+                let Some(mounted) = mounted else {
+                    continue;
+                };
+                let stored_offset = *state.scroll_offset().peek();
+                let offset = mounted.get_scroll_offset().await.ok();
+                let current_offset = *state.scroll_offset().peek();
+                let offset = offset.filter(|offset| {
+                    stored_offset == current_offset || offset.y.round() as u32 == current_offset
+                });
+                let sizes: HashMap<_, _> = std::iter::once(first)
+                    .chain(std::iter::from_fn(|| pending.try_recv().ok()))
+                    .collect();
+                measure_rows(state, measurements, &mounted, offset, sizes).await;
+            }
+        },
+    );
+
     let m = measurements.read();
     let virtual_items = get_virtual_items(&state, &m, buffer());
     let total_height = get_total_size(&state, &m);
@@ -192,14 +213,10 @@ pub fn VirtualList(props: VirtualListProps) -> Element {
                                 "data-virtual-index": "{idx}",
                                 "aria-setsize": "{set_size}",
                                 "aria-posinset": "{idx + 1}",
-                                onresize: move |event| async move {
-                                    let Ok(size) = event.data().get_content_box_size() else {
-                                        return;
-                                    };
-                                    let mounted = container.peek().clone();
-                                    if let Some(mounted) = mounted {
+                                onresize: move |event| {
+                                    if let Ok(size) = event.data().get_content_box_size() {
                                         let size = size.height.max(1.0).round() as u32;
-                                        measure_rows(state, measurements, &mounted, [(idx, size)]).await;
+                                        row_measurements.send((idx, size));
                                     }
                                 },
                                 {render_item(idx)}
@@ -242,18 +259,18 @@ async fn measure_rows(
     state: Store<VirtualizerState>,
     measurements: Memo<Vec<VirtualItem>>,
     container: &MountedData,
+    offset: Option<PixelsVector2D>,
     sizes: impl IntoIterator<Item = (usize, u32)>,
 ) {
-    let current_y = *state.scroll_offset().peek();
     let anchor = {
         let before = measurements.read();
-        let anchor = scroll_anchor(&before, current_y);
+        let anchor = offset.and_then(|offset| scroll_anchor(&before, offset.y.round() as u32));
         if !cache_item_sizes(&state, &before, sizes) {
             return;
         }
         anchor
     };
-    let Some((index, old_start)) = anchor else {
+    let (Some(offset), Some((index, old_start))) = (offset, anchor) else {
         return;
     };
     let Some(new_start) = measurements.read().get(index).map(VirtualItem::start) else {
@@ -262,16 +279,11 @@ async fn measure_rows(
     if old_start == new_start {
         return;
     }
-    if let Ok(offset) = container.get_scroll_offset().await {
-        if offset.y.round() as u32 != current_y || *state.scroll_offset().peek() != current_y {
-            return;
-        }
-        let target_y = offset.y + f64::from(new_start) - f64::from(old_start);
-        let _ = container
-            .scroll(
-                PixelsVector2D::new(offset.x, target_y.max(0.0)),
-                ScrollBehavior::Instant,
-            )
-            .await;
-    }
+    let target_y = offset.y + f64::from(new_start) - f64::from(old_start);
+    let _ = container
+        .scroll(
+            PixelsVector2D::new(offset.x, target_y.max(0.0)),
+            ScrollBehavior::Instant,
+        )
+        .await;
 }

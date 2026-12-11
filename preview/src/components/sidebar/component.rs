@@ -207,6 +207,7 @@ pub fn SidebarProvider(
     let base = attributes!(div {
         class: Styles::dx_sidebar_wrapper,
         "data-slot": "sidebar-wrapper",
+        "data-mobile": if is_mobile() { "true" } else { "false" },
         style: sidebar_style,
     });
     let merged = merge_attributes(vec![base, attributes]);

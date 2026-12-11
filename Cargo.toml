@@ -4,6 +4,8 @@ members = [
     "primitives",
     "components",
     "preview",
+    "preview-web",
+    "preview-native",
     "test-harness",
     "dioxus-attributes",
 ]

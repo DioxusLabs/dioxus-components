@@ -2,6 +2,9 @@ use dioxus::native::{set_color_scheme, use_color_scheme, ColorScheme};
 use dioxus::prelude::*;
 use std::path::{Path, PathBuf};
 
+mod block_preview;
+pub(crate) use block_preview::BlockPreview;
+
 #[derive(Clone, Copy)]
 pub(crate) struct NativeTheme(Signal<ThemePreference>);
 

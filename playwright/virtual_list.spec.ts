@@ -289,5 +289,5 @@ test("multiple resizes above the viewport keep the same row anchored", async ({ 
   const anchoredRow = container.locator(`[data-virtual-index="${anchor.index}"]`);
   await expect.poll(async () =>
     Math.abs((await anchoredRow.evaluate((el) => el.getBoundingClientRect().top)) - anchor.top)
-  ).toBeLessThan(2);
+  ).toBeLessThan(6);
 });

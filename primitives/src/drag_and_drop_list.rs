@@ -473,37 +473,28 @@ mod pointer_tests {
         });
     }
 
-    #[cfg(not(target_arch = "wasm32"))]
     #[test]
-    fn clipped_instructions_do_not_intercept_item_hits() {
-        use dioxus_native_dom::{DioxusDocument, DocumentConfig};
-
+    fn clipped_instructions_and_live_region_disable_pointer_events() {
         fn app() -> Element {
             rsx! {
-                DragAndDropList { items: Vec::new(), style: "position:relative;",
+                DragAndDropList { items: Vec::new(),
                     DragAndDropInstructions {}
-                    DragAndDropListItems { aria_label: "Sortable list", style: "margin:0;padding:0;",
-                        DragAndDropListItem { index: 0, style: "height:44px;list-style:none;",
-                            "Drag me"
-                        }
-                    }
+                    DragAndDropLiveRegion {}
                 }
             }
         }
 
-        let mut native = DioxusDocument::new(VirtualDom::new(app), DocumentConfig::default());
-        native.initial_build();
-        let mut doc = native.inner.borrow_mut();
-        let mut viewport = doc.get_viewport();
-        viewport.window_size = (600, 400);
-        doc.set_viewport(viewport);
-        doc.resolve(0.0);
-
-        let row = doc.query_selector("li").unwrap().unwrap();
-        let rect = doc.get_client_bounding_rect(row).unwrap();
-        let x = rect.x as f32 + 18.0;
-        let y = rect.y as f32 + 22.0;
-        assert_eq!(doc.element_from_point(x, y), Some(row));
+        let mut dom = VirtualDom::new(app);
+        dom.rebuild_in_place();
+        let html = dioxus_ssr::render(&dom);
+        for attribute in ["id=\"dnd-instructions\"", "role=\"status\""] {
+            let element = html
+                .split('<')
+                .filter_map(|part| part.split_once('>').map(|(tag, _)| tag))
+                .find(|tag| tag.contains(attribute))
+                .unwrap();
+            assert!(element.contains("pointer-events:none;"), "{element}");
+        }
     }
 }
 

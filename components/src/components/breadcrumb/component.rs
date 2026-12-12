@@ -64,9 +64,9 @@ fn Overflow(label: String, links: Vec<BreadcrumbLink>) -> Element {
     let mut trigger = use_signal(|| None::<std::rc::Rc<MountedData>>);
 
     let trigger_attributes = attributes!(button {
-        aria_label: label,
-        aria_expanded: open(),
-        aria_haspopup: "dialog",
+        "aria-label": label,
+        "aria-expanded": open(),
+        "aria-haspopup": "dialog",
         onmounted: move |event: MountedEvent| trigger.set(Some(event.data())),
     });
 

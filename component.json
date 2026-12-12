@@ -40,6 +40,7 @@
     "components/src/components/card",
     "components/src/components/sheet",
     "components/src/components/pagination",
+    "components/src/components/breadcrumb",
     "components/src/components/sidebar",
     "components/src/components/badge",
     "components/src/components/drag_and_drop_list",

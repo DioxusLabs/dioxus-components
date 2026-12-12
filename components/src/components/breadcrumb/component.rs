@@ -84,7 +84,7 @@ fn Overflow(label: String, links: Vec<BreadcrumbLink>) -> Element {
                 class: Styles::dx_breadcrumb_panel.to_string(),
                 ol { role: "list",
                     onkeydown: move |event: KeyboardEvent| {
-                        if event.key() == Key::Escape {
+                        if event.key() == Key::Named(NamedKey::Escape) {
                             event.stop_propagation();
                             open.set(false);
                             let button = trigger.peek().clone();

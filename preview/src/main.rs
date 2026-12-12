@@ -1,3 +1,7 @@
+// `#[component]` derives `PartialEq` for `MasonryCard`'s `fn() -> Element` prop, and an
+// `#[allow]` on the function doesn't reach that generated props struct.
+#![allow(unpredictable_function_pointer_comparisons)]
+
 use crate::components::{
     avatar::{AvatarImageSize, ImageAvatar},
     badge::{Badge, BadgeVariant, VerifiedIcon},
@@ -28,8 +32,10 @@ use dioxus_icons::lucide::{
     Pause, Play, SkipBack, SkipForward, X,
 };
 use std::str::FromStr;
+use std::time::Duration;
 use strum::{Display, EnumIter, EnumString, IntoEnumIterator};
 use unic_langid::{langid, LanguageIdentifier};
+use web_time::Instant;
 
 mod components;
 mod dashboard;
@@ -257,7 +263,7 @@ fn NavigationLayout() -> Element {
         document::Link { rel: "stylesheet", href: asset!("/assets/main.css") }
         document::Link {
             rel: "stylesheet",
-            href: asset!("/assets/dx-components-theme.css"),
+            href: dioxus_components::THEME,
         }
         document::Link { rel: "stylesheet", href: asset!("/assets/hero.css") }
         Navbar {}
@@ -1099,8 +1105,13 @@ fn BlockComponentVariantHighlight(
 fn EmailClientDashboard(dark_mode: Option<bool>) -> Element {
     rsx! {
         document::Link { rel: "stylesheet", href: asset!("/assets/main.css") }
-        document::Link { rel: "stylesheet", href: asset!("/assets/dx-components-theme.css") }
-        dashboard::views::email_client::EmailClient {}
+        document::Link { rel: "stylesheet", href: dioxus_components::THEME }
+        div { class: "dx-demo-shell",
+            Navbar {}
+            div { class: "dx-demo-viewport",
+                dashboard::views::email_client::EmailClient {}
+            }
+        }
     }
 }
 
@@ -1133,7 +1144,7 @@ fn ComponentBlockDemo(name: String, variant: Option<String>, dark_mode: Option<b
         document::Link { rel: "stylesheet", href: asset!("/assets/main.css") }
         document::Link {
             rel: "stylesheet",
-            href: asset!("/assets/dx-components-theme.css"),
+            href: dioxus_components::THEME,
         }
         div { style: "min-height: 100vh;", Comp {} }
     }
@@ -1266,7 +1277,6 @@ fn WidgetMasonry() -> Element {
     }
 }
 
-#[allow(unpredictable_function_pointer_comparisons)]
 #[component]
 fn MasonryCard(component: fn() -> Element, #[props(default)] popout: bool) -> Element {
     let Comp = component;
@@ -1422,35 +1432,29 @@ fn BlockPlayer() -> Element {
     let current_time = use_memo(move || format_track_time(progress_seconds().unwrap_or(0.0)));
     let duration_time = format_track_time(TRACK_DURATION_SECONDS);
 
-    use_effect(move || {
-        let mut timer = document::eval(
-            "setInterval(() => {
-                dioxus.send(performance.now());
-            }, 100);",
-        );
+    use_future(move || async move {
+        let mut last_tick = None;
 
-        spawn(async move {
-            let mut last_tick_ms: Option<f64> = None;
+        loop {
+            dioxus_timers::sleep(Duration::from_millis(100)).await;
+            let now = Instant::now();
+            let elapsed_seconds = last_tick
+                .replace(now)
+                .map(|last| now.duration_since(last).as_secs_f64().min(0.25))
+                .unwrap_or(0.0);
 
-            while let Ok(now_ms) = timer.recv::<f64>().await {
-                let elapsed_seconds = last_tick_ms
-                    .map(|last_ms| ((now_ms - last_ms) / 1000.0).clamp(0.0, 0.25))
-                    .unwrap_or(0.0);
-                last_tick_ms = Some(now_ms);
-
-                if !playing() {
-                    continue;
-                }
-
-                let current = progress_seconds().unwrap_or(0.0);
-                let next = if current >= TRACK_DURATION_SECONDS {
-                    0.0
-                } else {
-                    (current + elapsed_seconds).min(TRACK_DURATION_SECONDS)
-                };
-                progress_seconds.set(Some(next));
+            if !playing() {
+                continue;
             }
-        });
+
+            let current = progress_seconds().unwrap_or(0.0);
+            let next = if current >= TRACK_DURATION_SECONDS {
+                0.0
+            } else {
+                (current + elapsed_seconds).min(TRACK_DURATION_SECONDS)
+            };
+            progress_seconds.set(Some(next));
+        }
     });
 
     rsx! {
@@ -1982,5 +1986,5 @@ fn GotoIcon(mut props: LinkProps) -> Element {
 }
 
 const THEME_CSS: HighlightedCode = HighlightedCode {
-    source: dioxus_code::code!("/assets/dx-components-theme.css"),
+    source: dioxus_code::code!("/../components/assets/dx-components-theme.css"),
 };

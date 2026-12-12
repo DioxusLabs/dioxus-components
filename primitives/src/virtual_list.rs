@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 use serde::Deserialize;
 
 use crate::r#virtual::{

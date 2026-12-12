@@ -6,9 +6,9 @@ use crate::{
     use_animated_open, use_controlled, use_effect_with_cleanup, use_id_or, use_outside_dismiss,
     use_unique_id,
 };
-use dioxus::prelude::*;
-use dioxus_core::Task;
-use dioxus_sdk_time::sleep;
+use dioxus_core::prelude::*;
+use dioxus_timers::sleep;
+use dioxus_vdom::Task;
 use std::time::Duration;
 
 /// How long a touch must be held before the context menu opens.
@@ -24,7 +24,7 @@ const LONG_PRESS_MOVE_TOLERANCE_SQ: f64 = 100.0;
 /// there — it would double-count the pan offset and shift the menu by 2× the
 /// pan distance.
 async fn visual_viewport_offset() -> (f64, f64) {
-    let mut eval = dioxus::document::eval(
+    let mut eval = dioxus_core::document::eval(
         "const vv = window.visualViewport; \
          const ua = navigator.userAgent; \
          const isWebKit = ua.includes('AppleWebKit') && !ua.includes('Chrome'); \
@@ -163,7 +163,7 @@ pub fn ContextMenu(props: ContextMenuProps) -> Element {
 
     // Handle escape key to close the menu
     let handle_keydown = move |event: Event<KeyboardData>| {
-        if open() && event.key() == Key::Escape {
+        if open() && event.key() == Key::Named(NamedKey::Escape) {
             event.prevent_default();
             set_open.call(false);
             ctx.focus.clear_focus();
@@ -418,17 +418,17 @@ pub fn ContextMenuContent(props: ContextMenuContentProps) -> Element {
 
     let onkeydown = move |event: Event<KeyboardData>| {
         match event.key() {
-            Key::Escape => ctx.focus.clear_focus(),
-            Key::ArrowDown => {
+            Key::Named(NamedKey::Escape) => ctx.focus.clear_focus(),
+            Key::Named(NamedKey::ArrowDown) => {
                 ctx.focus.focus_next();
             }
-            Key::ArrowUp => {
+            Key::Named(NamedKey::ArrowUp) => {
                 if open() {
                     ctx.focus.focus_prev();
                 }
             }
-            Key::Home => ctx.focus.focus_first(),
-            Key::End => ctx.focus.focus_last(),
+            Key::Named(NamedKey::Home) => ctx.focus.focus_first(),
+            Key::Named(NamedKey::End) => ctx.focus.focus_last(),
             _ => return,
         }
         event.prevent_default();
@@ -452,7 +452,7 @@ pub fn ContextMenuContent(props: ContextMenuContentProps) -> Element {
     let unique_id = use_unique_id();
     let id = use_id_or(unique_id, props.id);
 
-    let render = use_animated_open(id, open);
+    let animated = use_animated_open(open);
 
     use_outside_dismiss(ctx.root_id, move || {
         ctx.focus.clear_focus();
@@ -468,7 +468,7 @@ pub fn ContextMenuContent(props: ContextMenuContentProps) -> Element {
             return Box::new(|| {}) as Box<dyn FnOnce()>;
         }
         let root = ctx.root_id;
-        let eval = dioxus::document::eval(
+        let eval = dioxus_core::document::eval(
             "const id = await dioxus.recv(); \
              const f = (e) => { \
                  const r = document.getElementById(id); \
@@ -487,7 +487,7 @@ pub fn ContextMenuContent(props: ContextMenuContentProps) -> Element {
     });
 
     rsx! {
-        if render() {
+        if animated.render() {
             div {
                 id,
                 role: "menu",
@@ -504,7 +504,11 @@ pub fn ContextMenuContent(props: ContextMenuContentProps) -> Element {
                         ctx.focus.clear_focus();
                     }
                 },
-                onmounted: move |evt| menu_ref.set(Some(evt.data())),
+                onmounted: move |evt| {
+                    let data = evt.data();
+                    menu_ref.set(Some(data.clone()));
+                    animated.onmounted(data);
+                },
                 ..props.attributes,
 
                 {props.children}
@@ -616,7 +620,9 @@ pub fn ContextMenuItem(props: ContextMenuItemProps) -> Element {
     };
 
     let handle_keydown = move |event: Event<KeyboardData>| {
-        if event.key() == Key::Enter || event.key() == Key::Character(" ".to_string()) {
+        if event.key() == Key::Named(NamedKey::Enter)
+            || event.key() == Key::Character(" ".to_string())
+        {
             select();
             event.prevent_default();
             event.stop_propagation();

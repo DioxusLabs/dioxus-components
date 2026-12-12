@@ -1,7 +1,7 @@
 //! Shared state and behavior for select-like listbox components.
 
-use dioxus::html::input_data::MouseButton;
-use dioxus::prelude::*;
+use dioxus_core::html::input_data::MouseButton;
+use dioxus_core::prelude::*;
 
 use crate::{
     collection::{use_collection_provider, CollectionState},

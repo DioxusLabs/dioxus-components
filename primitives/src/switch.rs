@@ -1,7 +1,7 @@
 //! Defines the [`Switch`] component and its sub-components.
 
 use crate::use_controlled;
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 use std::rc::Rc;
 
 /// The props for the [`Switch`] component.
@@ -108,7 +108,7 @@ pub fn Switch(props: SwitchProps) -> Element {
 
             // Switches should only toggle on Space, not Enter
             onkeydown: move |e| {
-                if e.key() == Key::Enter {
+                if e.key() == Key::Named(NamedKey::Enter) {
                     e.prevent_default();
                 }
             },

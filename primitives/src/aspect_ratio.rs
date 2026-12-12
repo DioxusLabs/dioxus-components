@@ -1,6 +1,6 @@
 //! Defines the [`AspectRatio`] component, which maintains a specific aspect ratio for its children.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 /// The props for the [`AspectRatio`] component.
 #[derive(Props, Clone, PartialEq)]

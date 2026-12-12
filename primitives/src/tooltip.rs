@@ -4,8 +4,8 @@ use crate::{
     merge_attributes, use_animated_open, use_controlled, use_id_or, use_unique_id, ContentAlign,
     ContentSide,
 };
-use dioxus::prelude::*;
 use dioxus_attributes::attributes;
+use dioxus_core::prelude::*;
 
 #[derive(Clone, Copy)]
 struct TooltipCtx {
@@ -181,7 +181,7 @@ pub fn TooltipTrigger(props: TooltipTriggerProps) -> Element {
 
     // Handle keyboard events
     let handle_keydown = move |event: Event<KeyboardData>| {
-        if event.key() == Key::Escape && (ctx.open)() {
+        if event.key() == Key::Named(NamedKey::Escape) && (ctx.open)() {
             event.prevent_default();
             ctx.set_open.call(false);
         }
@@ -283,17 +283,18 @@ pub fn TooltipContent(props: TooltipContentProps) -> Element {
     });
 
     // Only render if the tooltip is open
-    let render = use_animated_open(id, ctx.open);
+    let animated = use_animated_open(ctx.open);
 
     // Create the tooltip content
     rsx! {
-        if render() {
+        if animated.render() {
             div {
                 id,
                 role: "tooltip",
                 "data-state": if ctx.open.cloned() { "open" } else { "closed" },
                 "data-side": props.side.as_str(),
                 "data-align": props.align.as_str(),
+                onmounted: move |evt| animated.onmounted(evt.data()),
                 ..props.attributes,
                 {props.children}
             }

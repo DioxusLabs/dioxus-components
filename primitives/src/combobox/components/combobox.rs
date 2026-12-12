@@ -1,6 +1,6 @@
 //! Root combobox component.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use super::super::context::{default_combobox_filter, ComboboxContext};
 use crate::{

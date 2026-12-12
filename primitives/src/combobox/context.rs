@@ -1,7 +1,7 @@
 //! Shared state for the combobox component.
 
 use crate::selectable::{OptionState, SelectableContext};
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 /// The default case-insensitive substring filter.
 pub fn default_combobox_filter(query: &str, text: &str) -> bool {

@@ -37,3 +37,30 @@ test("hidden ancestors are keyboard accessible and remain navigation links", asy
   await panel.getByRole("link", { name: "Demos" }).click();
   await expect(page).toHaveURL(url => url.pathname === "/demos");
 });
+
+test("the overflow fits beside either edge of a narrow viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 720 });
+  await page.goto(demo + "collapsed");
+  const trail = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
+  const more = trail.getByRole("button", { name: "More pages" });
+  const panel = trail.getByRole("dialog", { name: "More pages" });
+  await expect(trail.getByRole("list")).toHaveCSS("display", "flex");
+
+  for (const dir of ["ltr", "rtl"]) {
+    await trail.evaluate((element, direction) => {
+      element.setAttribute("dir", direction);
+      Object.assign(element.style, {
+        position: "fixed",
+        width: "max-content",
+        insetBlockStart: "4rem",
+        insetInlineEnd: "0",
+      });
+    }, dir);
+
+    await more.press("Enter");
+    await expect(panel).toBeInViewport({ ratio: 1 });
+    await expect(panel.getByRole("link", { name: "Email client" })).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+  }
+});

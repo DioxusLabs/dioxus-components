@@ -1,9 +1,7 @@
 //! Defines the [`Calendar`] component and its sub-components, which provide a calendar interface with date selection and navigation.
 
-use dioxus::{
-    core::{current_scope_id, ScopeId},
-    prelude::*,
-};
+use dioxus_core::prelude::*;
+use dioxus_vdom::current_scope_id;
 use std::{
     collections::HashSet,
     fmt::{self, Display},
@@ -641,15 +639,15 @@ pub fn Calendar(props: CalendarProps) -> Element {
                     }
                 };
                 match e.key() {
-                    Key::ArrowLeft => {
+                    Key::Named(NamedKey::ArrowLeft) => {
                         e.prevent_default();
                         set_focused_date(focused_date.previous_day());
                     }
-                    Key::ArrowRight => {
+                    Key::Named(NamedKey::ArrowRight) => {
                         e.prevent_default();
                         set_focused_date(focused_date.next_day());
                     }
-                    Key::ArrowUp => {
+                    Key::Named(NamedKey::ArrowUp) => {
                         e.prevent_default();
                         if e.modifiers().shift() {
                             if let Some(date) = previous_month(focused_date) {
@@ -659,7 +657,7 @@ pub fn Calendar(props: CalendarProps) -> Element {
                             set_focused_date(Some(focused_date.saturating_sub(7.days())));
                         }
                     }
-                    Key::ArrowDown => {
+                    Key::Named(NamedKey::ArrowDown) => {
                         e.prevent_default();
                         if e.modifiers().shift() {
                             if let Some(date) = next_month(focused_date) {
@@ -918,15 +916,15 @@ pub fn RangeCalendar(props: RangeCalendarProps) -> Element {
                     }
                 };
                 match e.key() {
-                    Key::ArrowLeft => {
+                    Key::Named(NamedKey::ArrowLeft) => {
                         e.prevent_default();
                         set_focused_date(focused_date.previous_day());
                     }
-                    Key::ArrowRight => {
+                    Key::Named(NamedKey::ArrowRight) => {
                         e.prevent_default();
                         set_focused_date(focused_date.next_day());
                     }
-                    Key::ArrowUp => {
+                    Key::Named(NamedKey::ArrowUp) => {
                         e.prevent_default();
                         if e.modifiers().shift() {
                             if let Some(date) = previous_month(focused_date) {
@@ -936,7 +934,7 @@ pub fn RangeCalendar(props: RangeCalendarProps) -> Element {
                             set_focused_date(Some(focused_date.saturating_sub(7.days())));
                         }
                     }
-                    Key::ArrowDown => {
+                    Key::Named(NamedKey::ArrowDown) => {
                         e.prevent_default();
                         if e.modifiers().shift() {
                             if let Some(date) = next_month(focused_date) {
@@ -946,7 +944,7 @@ pub fn RangeCalendar(props: RangeCalendarProps) -> Element {
                             set_focused_date(Some(focused_date.saturating_add(7.days())));
                         }
                     }
-                    Key::Escape => {
+                    Key::Named(NamedKey::Escape) => {
                         ctx.reset_selection((props.selected_range)());
                     }
                     _ => {}
@@ -2555,6 +2553,17 @@ mod tests {
     use time::macros::date;
 
     #[component]
+    fn CalendarWithDefaultDates() -> Element {
+        rsx! {
+            Calendar {
+                CalendarView {
+                    CalendarGrid {}
+                }
+            }
+        }
+    }
+
+    #[component]
     fn ConsecutiveCalendarViews() -> Element {
         rsx! {
             Calendar {
@@ -2600,6 +2609,16 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn calendar_renders_with_default_dates() {
+        let mut dom = VirtualDom::new(CalendarWithDefaultDates);
+        dom.rebuild_in_place();
+        let html = dioxus_ssr::render(&dom);
+
+        assert!(html.contains("role=\"grid\""));
+        assert!(html.contains("data-month=\"current\""));
     }
 
     #[test]

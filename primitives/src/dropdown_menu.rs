@@ -6,8 +6,8 @@ use crate::{
     collection::{collection_item, use_collection_provider, use_item, CollectionState},
     merge_attributes, use_animated_open, use_controlled, use_id_or, use_unique_id,
 };
-use dioxus::prelude::*;
 use dioxus_attributes::attributes;
+use dioxus_core::prelude::*;
 
 #[derive(Clone, Copy)]
 struct DropdownMenuContext {
@@ -125,21 +125,21 @@ pub fn DropdownMenu(props: DropdownMenuProps) -> Element {
             return;
         }
         match event.key() {
-            Key::Enter => {
+            Key::Named(NamedKey::Enter) => {
                 let new_open = !(ctx.open)();
                 ctx.set_open.call(new_open);
             }
-            Key::Escape => ctx.set_open.call(false),
-            Key::ArrowDown => {
+            Key::Named(NamedKey::Escape) => ctx.set_open.call(false),
+            Key::Named(NamedKey::ArrowDown) => {
                 ctx.focus.focus_next();
             }
-            Key::ArrowUp => {
+            Key::Named(NamedKey::ArrowUp) => {
                 if open() {
                     ctx.focus.focus_prev();
                 }
             }
-            Key::Home => ctx.focus.focus_first(),
-            Key::End => ctx.focus.focus_last(),
+            Key::Named(NamedKey::Home) => ctx.focus.focus_first(),
+            Key::Named(NamedKey::End) => ctx.focus.focus_last(),
             _ => return,
         }
         event.prevent_default();
@@ -336,15 +336,16 @@ pub fn DropdownMenuContent(props: DropdownMenuContentProps) -> Element {
 
     let unique_id = use_unique_id();
     let id = use_id_or(unique_id, props.id);
-    let render = use_animated_open(id, ctx.open);
+    let animated = use_animated_open(ctx.open);
 
     rsx! {
-        if render() {
+        if animated.render() {
             div {
                 id,
                 role: "listbox",
                 aria_labelledby: "{ctx.trigger_id}",
                 "data-state": if (ctx.open)() { "open" } else { "closed" },
+                onmounted: move |evt| animated.onmounted(evt.data()),
                 onpointerdown: move |event| {
                     // The user is starting a click inside the dropdown menu.
                     // Prevent the blur event from occurring during pointerdown,
@@ -455,7 +456,7 @@ pub fn DropdownMenuItem<T: Clone + PartialEq + 'static>(
             },
 
             onkeydown: move |event: Event<KeyboardData>| {
-                if event.key() == Key::Enter || event.key() == Key::Character(" ".to_string()) {
+                if event.key() == Key::Named(NamedKey::Enter) || event.key() == Key::Character(" ".to_string()) {
                     if !disabled() {
                         props.on_select.call((props.value)());
                         ctx.set_open.call(false);

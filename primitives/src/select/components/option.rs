@@ -8,7 +8,7 @@ use crate::{
         RcPartialEqValue, SelectableOptionConfig,
     },
 };
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use super::super::context::SelectContext;
 

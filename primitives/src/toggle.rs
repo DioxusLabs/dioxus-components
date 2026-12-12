@@ -1,7 +1,7 @@
 //! Defines the [`Toggle`] component for creating toggle buttons.
 
 use crate::use_controlled;
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 use std::rc::Rc;
 
 /// The props for the [`Toggle`] component.

@@ -1,6 +1,6 @@
 //! Shared option selection helpers.
 
-use dioxus::prelude::{Signal, WritableExt};
+use dioxus_core::prelude::{Signal, WritableExt};
 use std::{any::Any, rc::Rc};
 
 trait DynPartialEq: Any {

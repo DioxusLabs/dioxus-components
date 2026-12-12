@@ -1,6 +1,6 @@
 //! Combobox empty state component.
 
-use dioxus::prelude::*;
+use dioxus_core::prelude::*;
 
 use super::super::context::ComboboxContext;
 use crate::listbox::ListboxContext;

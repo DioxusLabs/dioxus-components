@@ -1,7 +1,7 @@
 //! Defines the [`DialogRoot`] component and its sub-components.
 
-use dioxus::document;
-use dioxus::prelude::*;
+use dioxus_core::document;
+use dioxus_core::prelude::*;
 
 use crate::{
     use_animated_open, use_controlled, use_global_escape_listener, use_id_or, use_outside_dismiss,
@@ -129,18 +129,19 @@ pub fn DialogRoot(props: DialogRootProps) -> Element {
         dialog_describedby,
     });
 
-    let render = use_animated_open(id, open);
+    let animated = use_animated_open(open);
 
     rsx! {
         document::Script {
             src: FOCUS_TRAP_JS,
             defer: true
         }
-        if render() {
+        if animated.render() {
             div {
                 id,
                 aria_hidden: (!open()).then_some("true"),
                 "data-state": if open() { "open" } else { "closed" },
+                onmounted: move |evt| animated.onmounted(evt.data()),
                 ..props.attributes,
                 {props.children}
             }

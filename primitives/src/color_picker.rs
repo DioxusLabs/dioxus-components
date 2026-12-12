@@ -1,10 +1,9 @@
 //! Defines the [`ColorPicker`] component and its sub-components.
 
-use crate::dioxus_elements::geometry::ClientPoint;
 use crate::move_interaction::{use_move_interaction, MoveEvent};
-use dioxus::html::geometry::euclid::Size2D;
-use dioxus::html::geometry::PixelsSize;
-use dioxus::prelude::*;
+use dioxus_core::html::geometry::euclid::Size2D;
+use dioxus_core::html::geometry::{ClientPoint, PixelsSize};
+use dioxus_core::prelude::*;
 use palette::{encoding, FromColor, Hsv, RgbHue, Srgb};
 
 use std::rc::Rc;
@@ -218,7 +217,7 @@ pub struct ColorAreaProps {
 #[component]
 pub fn ColorArea(props: ColorAreaProps) -> Element {
     let picker_ctx = use_context::<ColorPickerContext>();
-    let mut dragging = use_signal(|| false);
+    let dragging = use_signal(|| false);
 
     // Thumb position is read straight from HSV state so saturation is preserved
     // at brightness=0.
@@ -275,7 +274,6 @@ pub fn ColorArea(props: ColorAreaProps) -> Element {
                 // Handle pointer interaction
                 spawn(async move {
                     let mut movement = movement;
-
                     // Update the bounding rect of the slider in case it moved
                     if let Some(r) = movement.refresh_rect().await {
                         let size = r.size;
@@ -291,9 +289,13 @@ pub fn ColorArea(props: ColorAreaProps) -> Element {
                         set_area_value(picker_ctx, clamp_area_value(pt, (area_ctx.step)()));
                     }
 
-                    dragging.set(true);
+                    movement.begin_drag(&e);
                 });
             },
+            onpointermove: move |e| movement.move_capture(&e),
+            onpointerup: move |e| movement.release_capture(&e),
+            onpointercancel: move |e| movement.release_capture(&e),
+            onlostpointercapture: move |e| movement.finish_capture(&e),
             ..props.attributes,
             {props.children}
         }

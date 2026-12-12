@@ -2,33 +2,37 @@
 name = "preview"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.88.0"
+rust-version = "1.96.1"
 
 [dependencies]
 dioxus = { workspace = true, features = ["router"] }
-dioxus-code = { version = "0.1.0", default-features = false, features = ["macro", "lang-css"] }
-dioxus-icons = "0.1.0"
+dioxus-code = { workspace = true, features = ["macro", "lang-css"] }
+dioxus-components.workspace = true
+dioxus-icons.workspace = true
 dioxus-primitives.workspace = true
-dioxus-i18n = { git = "https://github.com/ealmloff/dioxus-i18n", branch = "bump-dioxus" }
+dioxus-i18n.workspace = true
+dioxus-timers.workspace = true
+fastrand = { version = "2", features = ["js"] }
 palette = "0.7.6"
 unic-langid = { version = "0.9", features = ["macros"] }
 strum = { version = "0.27.2", features = ["derive"] }
 tracing = { workspace = true }
 time = { version = "0.3.44", features = ["std", "macros"] }
+web-time = "1"
 
 
 [build-dependencies]
-dioxus = { workspace = true }
-dioxus-code = { version = "0.1.0", default-features = false, features = ["runtime", "lang-css"] }
-dioxus-ssr = "0.7.0"
+dioxus-core.workspace = true
+dioxus-code = { workspace = true, features = ["runtime", "lang-css"] }
+dioxus-ssr.workspace = true
 pulldown-cmark = "0.13.0"
 serde_json = "1"
 
 [dev-dependencies]
-dioxus-ssr = "0.7.0"
+dioxus-ssr.workspace = true
 
 [features]
-web = ["dioxus/web", "dioxus-primitives/web"]
+web = ["dioxus/web", "dioxus-primitives/web", "dioxus-components/web"]
 desktop = ["dioxus/desktop"]
 fullstack = ["dioxus/fullstack"]
 server = ["dioxus/server", "dioxus/fullstack"]

@@ -74,10 +74,12 @@ The styled components are also available as the `dioxus-components` library crat
 
 ### Project structure
 
-This repository contains three main crates:
+This repository contains these main crates:
 - `dioxus-primitives`: The core unstyled component library.
 - `dioxus-components` (in `components/`): The shadcn-styled components built on `dioxus-primitives`. Each component lives in `components/src/components/<name>/` with its `component.rs`, `style.css` and `component.json`. This is the registry `dx components add` copies from.
-- `preview`: A Dioxus application that showcases the components from `dioxus-components`, with each component's docs and demo variants in `preview/src/components/<name>/`.
+- `preview`: A library containing the Dioxus application that showcases the components from `dioxus-components`, with each component's docs and demo variants in `preview/src/components/<name>/`.
+- `preview-web`: The binary that launches the preview on Web, Desktop, and Fullstack.
+- `preview-native`: The binary that launches the preview on Dioxus Native.
 
 ### Adding new components
 
@@ -119,14 +121,22 @@ npx playwright test
 To test your changes, you can run the preview application. For a desktop build, use:
 
 ```sh
-dx serve -p preview --desktop
+dx serve -p preview-web --desktop
 ```
 
 or for the web build:
 
 ```sh
-dx serve -p preview --web
+dx serve -p preview-web --web
 ```
+
+For Dioxus Native, use the platform flag for your operating system:
+
+```sh
+dx serve -p preview-native --linux --renderer native
+```
+
+Replace `--linux` with `--macos` or `--windows` as appropriate.
 
 ## License
 

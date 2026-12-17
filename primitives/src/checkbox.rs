@@ -154,7 +154,8 @@ pub fn Checkbox(props: CheckboxProps) -> Element {
             "data-disabled": props.disabled,
 
             onmounted: move |evt| button_ref.set(Some(evt.data())),
-            onclick: move |_| {
+            onclick: move |evt| {
+                evt.prevent_default();
                 let new_checked = !checked();
                 set_checked.call(new_checked);
                 if let Some(node) = button_ref() {

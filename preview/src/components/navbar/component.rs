@@ -88,7 +88,7 @@ mod tests {
         render, Result, Role,
     };
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn hovering_a_nav_opens_it() -> Result<()> {
         #[derive(Routable, Clone, PartialEq)]
         enum Route {
@@ -129,7 +129,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn clicking_an_item_of_a_hovered_nav_navigates_to_its_target() -> Result<()> {
         #[derive(Routable, Clone, PartialEq)]
         enum Route {
@@ -180,7 +180,7 @@ mod tests {
         Ok(())
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn tapping_a_trigger_opens_its_nav() -> Result<()> {
         #[derive(Routable, Clone, PartialEq)]
         enum Route {
@@ -224,8 +224,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
-    #[ignore = "`tap()` in dioxus-test only dispatches `click`, but the trigger opens the nav on `pointerdown`"]
+    #[dioxus_test::test]
     async fn tapping_an_item_of_a_tapped_nav_navigates_to_its_target() -> Result<()> {
         #[derive(Routable, Clone, PartialEq)]
         enum Route {
@@ -279,7 +278,7 @@ mod tests {
         Ok(())
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_moves_focus_to_the_next_nav() -> Result<()> {
         #[derive(Routable, Clone, PartialEq)]
         enum Route {
@@ -332,7 +331,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_left_moves_focus_to_the_previous_nav() -> Result<()> {
         #[derive(Routable, Clone, PartialEq)]
         enum Route {
@@ -390,7 +389,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_on_a_nav_focuses_its_first_item() -> Result<()> {
         #[derive(Routable, Clone, PartialEq)]
         enum Route {
@@ -442,7 +441,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_skips_disabled_item() -> Result<()> {
         #[derive(Routable, Clone, PartialEq)]
         enum Route {
@@ -506,7 +505,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn disabled_item_is_marked_as_disabled() -> Result<()> {
         #[derive(Routable, Clone, PartialEq)]
         enum Route {
@@ -553,7 +552,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn enter_on_the_focused_item_navigates_to_its_target() -> Result<()> {
         #[derive(Routable, Clone, PartialEq)]
         enum Route {

@@ -82,7 +82,7 @@ dependencies = [
 [[package]]
 name = "accesskit_xplat"
 version = "0.2.2"
-source = "git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb#65464e988936bcda2441eec9c28d488c793279eb"
+source = "git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd#f3e1f422d83778d62e88aeb1641abe571bd9a7dd"
 dependencies = [
  "accesskit",
  "accesskit_ios",
@@ -658,8 +658,8 @@ dependencies = [
 
 [[package]]
 name = "blitz-dom"
-version = "0.3.0-beta.7"
-source = "git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb#65464e988936bcda2441eec9c28d488c793279eb"
+version = "0.3.0-beta.8"
+source = "git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd#f3e1f422d83778d62e88aeb1641abe571bd9a7dd"
 dependencies = [
  "accesskit",
  "anyrender",
@@ -670,7 +670,7 @@ dependencies = [
  "color",
  "cssparser",
  "cursor-icon",
- "debug_timer 0.1.3 (git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb)",
+ "debug_timer 0.1.3 (git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd)",
  "euclid",
  "html-escape",
  "icu_properties",
@@ -705,8 +705,8 @@ dependencies = [
 
 [[package]]
 name = "blitz-html"
-version = "0.3.0-beta.7"
-source = "git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb#65464e988936bcda2441eec9c28d488c793279eb"
+version = "0.3.0-beta.8"
+source = "git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd#f3e1f422d83778d62e88aeb1641abe571bd9a7dd"
 dependencies = [
  "blitz-dom",
  "blitz-traits",
@@ -716,8 +716,8 @@ dependencies = [
 
 [[package]]
 name = "blitz-net"
-version = "0.3.0-beta.7"
-source = "git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb#65464e988936bcda2441eec9c28d488c793279eb"
+version = "0.3.0-beta.8"
+source = "git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd#f3e1f422d83778d62e88aeb1641abe571bd9a7dd"
 dependencies = [
  "blitz-traits",
  "data-url",
@@ -728,8 +728,8 @@ dependencies = [
 
 [[package]]
 name = "blitz-paint"
-version = "0.3.0-beta.7"
-source = "git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb#65464e988936bcda2441eec9c28d488c793279eb"
+version = "0.3.0-beta.8"
+source = "git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd#f3e1f422d83778d62e88aeb1641abe571bd9a7dd"
 dependencies = [
  "anyrender",
  "anyrender_svg",
@@ -748,8 +748,8 @@ dependencies = [
 
 [[package]]
 name = "blitz-shell"
-version = "0.3.0-beta.7"
-source = "git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb#65464e988936bcda2441eec9c28d488c793279eb"
+version = "0.3.0-beta.8"
+source = "git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd#f3e1f422d83778d62e88aeb1641abe571bd9a7dd"
 dependencies = [
  "accesskit",
  "accesskit_xplat",
@@ -774,8 +774,8 @@ dependencies = [
 
 [[package]]
 name = "blitz-traits"
-version = "0.3.0-beta.7"
-source = "git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb#65464e988936bcda2441eec9c28d488c793279eb"
+version = "0.3.0-beta.8"
+source = "git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd#f3e1f422d83778d62e88aeb1641abe571bd9a7dd"
 dependencies = [
  "atomic_refcell",
  "bitflags 2.13.2",
@@ -1105,12 +1105,12 @@ dependencies = [
 [[package]]
 name = "const-array-vec"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 
 [[package]]
 name = "const-serialize"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "const-array-vec",
  "const-serialize-macro",
@@ -1120,7 +1120,7 @@ dependencies = [
 [[package]]
 name = "const-serialize-macro"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1486,7 +1486,7 @@ checksum = "da220af51a1a335e9a930beaaef53d261e41ea9eecfb3d973a3ddae1a7284b9c"
 [[package]]
 name = "debug_timer"
 version = "0.1.3"
-source = "git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb#65464e988936bcda2441eec9c28d488c793279eb"
+source = "git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd#f3e1f422d83778d62e88aeb1641abe571bd9a7dd"
 
 [[package]]
 name = "deranged"
@@ -1530,7 +1530,7 @@ dependencies = [
 [[package]]
 name = "dioxus"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-asset-resolver",
  "dioxus-cli-config",
@@ -1556,7 +1556,7 @@ dependencies = [
 [[package]]
 name = "dioxus-asset-resolver"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dx-env",
  "http",
@@ -1589,7 +1589,7 @@ dependencies = [
 [[package]]
 name = "dioxus-cli-config"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dx-env",
 ]
@@ -1637,17 +1637,17 @@ dependencies = [
 [[package]]
 name = "dioxus-config-macro"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 
 [[package]]
 name = "dioxus-config-macros"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 
 [[package]]
 name = "dioxus-core"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-config-macros",
  "dioxus-document",
@@ -1663,7 +1663,7 @@ dependencies = [
 [[package]]
 name = "dioxus-desktop"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1720,7 +1720,7 @@ dependencies = [
 [[package]]
 name = "dioxus-devtools"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-devtools-types",
  "dioxus-signals",
@@ -1739,7 +1739,7 @@ dependencies = [
 [[package]]
 name = "dioxus-devtools-types"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-vdom",
  "serde",
@@ -1749,7 +1749,7 @@ dependencies = [
 [[package]]
 name = "dioxus-document"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-html",
  "dioxus-vdom",
@@ -1766,7 +1766,7 @@ dependencies = [
 [[package]]
 name = "dioxus-fullstack"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -1831,7 +1831,7 @@ dependencies = [
 [[package]]
 name = "dioxus-fullstack-core"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "anyhow",
  "axum-core",
@@ -1858,7 +1858,7 @@ dependencies = [
 [[package]]
 name = "dioxus-fullstack-macro"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "const_format",
  "convert_case 0.12.0",
@@ -1871,7 +1871,7 @@ dependencies = [
 [[package]]
 name = "dioxus-history"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-vdom",
  "tracing",
@@ -1880,7 +1880,7 @@ dependencies = [
 [[package]]
 name = "dioxus-hooks"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-signals",
  "dioxus-vdom",
@@ -1895,7 +1895,7 @@ dependencies = [
 [[package]]
 name = "dioxus-html"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "async-trait",
  "bytes",
@@ -1920,7 +1920,7 @@ dependencies = [
 [[package]]
 name = "dioxus-html-internal-macro"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "convert_case 0.12.0",
  "proc-macro2",
@@ -1957,7 +1957,7 @@ dependencies = [
 [[package]]
 name = "dioxus-interpreter-js"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-html",
  "dioxus-vdom",
@@ -1975,7 +1975,7 @@ dependencies = [
 [[package]]
 name = "dioxus-liveview"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "axum",
  "dioxus-cli-config",
@@ -2002,7 +2002,7 @@ dependencies = [
 [[package]]
 name = "dioxus-logger"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dx-env",
  "tracing",
@@ -2013,7 +2013,7 @@ dependencies = [
 [[package]]
 name = "dioxus-native"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "android-activity",
  "anyrender",
@@ -2049,7 +2049,7 @@ dependencies = [
 [[package]]
 name = "dioxus-native-dom"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "blitz-dom",
  "blitz-traits",
@@ -2084,7 +2084,7 @@ dependencies = [
 [[package]]
 name = "dioxus-router"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-history",
  "dioxus-hooks",
@@ -2103,7 +2103,7 @@ dependencies = [
 [[package]]
 name = "dioxus-router-macro"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "base16",
  "digest",
@@ -2118,7 +2118,7 @@ dependencies = [
 [[package]]
 name = "dioxus-rsx"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-vdom-template",
  "proc-macro2",
@@ -2131,7 +2131,7 @@ dependencies = [
 [[package]]
 name = "dioxus-server"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2187,7 +2187,7 @@ dependencies = [
 [[package]]
 name = "dioxus-signals"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-vdom",
  "futures-channel",
@@ -2202,7 +2202,7 @@ dependencies = [
 [[package]]
 name = "dioxus-ssr"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "askama_escape",
  "dioxus-vdom",
@@ -2212,7 +2212,7 @@ dependencies = [
 [[package]]
 name = "dioxus-stores"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-signals",
  "dioxus-stores-macro",
@@ -2223,7 +2223,7 @@ dependencies = [
 [[package]]
 name = "dioxus-stores-macro"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "convert_case 0.12.0",
  "proc-macro2",
@@ -2234,7 +2234,7 @@ dependencies = [
 [[package]]
 name = "dioxus-timers"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-hooks",
  "dioxus-signals",
@@ -2247,7 +2247,7 @@ dependencies = [
 [[package]]
 name = "dioxus-vdom"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "anyhow",
  "const_format",
@@ -2271,7 +2271,7 @@ dependencies = [
 [[package]]
 name = "dioxus-vdom-macro"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "convert_case 0.12.0",
  "dioxus-rsx",
@@ -2284,7 +2284,7 @@ dependencies = [
 [[package]]
 name = "dioxus-vdom-template"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "const-array-vec",
  "serde",
@@ -2294,7 +2294,7 @@ dependencies = [
 [[package]]
 name = "dioxus-web"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dioxus-devtools",
  "dioxus-document",
@@ -2470,7 +2470,7 @@ checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
 [[package]]
 name = "dx-env"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "wasm-bindgen",
 ]
@@ -2978,7 +2978,7 @@ dependencies = [
 [[package]]
 name = "generational-box"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "parking_lot",
  "tracing",
@@ -4170,7 +4170,7 @@ dependencies = [
 [[package]]
 name = "lazy-js-bundle"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 
 [[package]]
 name = "lazy_static"
@@ -4448,7 +4448,7 @@ dependencies = [
 [[package]]
 name = "manganis"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "const-serialize",
  "jni 0.21.1",
@@ -4462,7 +4462,7 @@ dependencies = [
 [[package]]
 name = "manganis-core"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "const-serialize",
  "dx-env",
@@ -4473,7 +4473,7 @@ dependencies = [
 [[package]]
 name = "manganis-macro"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "dunce",
  "macro-string",
@@ -5484,8 +5484,8 @@ dependencies = [
 
 [[package]]
 name = "parley_web"
-version = "0.1.0"
-source = "git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb#65464e988936bcda2441eec9c28d488c793279eb"
+version = "0.2.0"
+source = "git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd#f3e1f422d83778d62e88aeb1641abe571bd9a7dd"
 dependencies = [
  "icu_casemap",
  "icu_locale_core",
@@ -7202,8 +7202,8 @@ dependencies = [
 
 [[package]]
 name = "stylo_taffy"
-version = "0.3.0-beta.7"
-source = "git+https://github.com/DioxusLabs/blitz?rev=65464e988936bcda2441eec9c28d488c793279eb#65464e988936bcda2441eec9c28d488c793279eb"
+version = "0.3.0-beta.8"
+source = "git+https://github.com/DioxusLabs/blitz?rev=f3e1f422d83778d62e88aeb1641abe571bd9a7dd#f3e1f422d83778d62e88aeb1641abe571bd9a7dd"
 dependencies = [
  "bitflags 2.13.2",
  "stylo",
@@ -7236,7 +7236,7 @@ dependencies = [
 [[package]]
 name = "subsecond"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "js-sys",
  "libc",
@@ -7254,7 +7254,7 @@ dependencies = [
 [[package]]
 name = "subsecond-types"
 version = "0.8.0-alpha.4"
-source = "git+https://github.com/DioxusLabs/dioxus?rev=0031ef22d8754fbc38a2547f38b2de3a50fffdc2#0031ef22d8754fbc38a2547f38b2de3a50fffdc2"
+source = "git+https://github.com/DioxusLabs/dioxus?rev=a9b64928fda81b937f3d8ae1d0146a9e871fcd5e#a9b64928fda81b937f3d8ae1d0146a9e871fcd5e"
 dependencies = [
  "serde",
 ]
@@ -7374,8 +7374,9 @@ dependencies = [
 
 [[package]]
 name = "taffy"
-version = "0.16.1"
-source = "git+https://github.com/DioxusLabs/taffy?rev=1a67557fec24f83768ec10c4e010f8e4412c778f#1a67557fec24f83768ec10c4e010f8e4412c778f"
+version = "0.17.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "53d148f24fdaab91dc43a46c92c0f7e5723ed36d5a6b1f3c7bda93203420a574"
 dependencies = [
  "serde",
  "slotmap",

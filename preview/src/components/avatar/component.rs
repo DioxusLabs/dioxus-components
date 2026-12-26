@@ -208,12 +208,12 @@ mod tests {
     use crate::components::avatar::ImageAvatar;
     use dioxus::prelude::*;
     use dioxus_test::{
-        by_name, by_role,
-        matchers::{attribute, eq, inner_html, some},
+        by_role,
+        matchers::{attribute, contains_substring, eq, inner_html, some},
         render, Result, Role,
     };
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn avatar_with_valid_image_shows_image() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -236,15 +236,19 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
-    #[ignore = "Dioxus Native cannot deliver image error events (convert_image_data)"]
+    #[dioxus_test::test]
+    #[cfg_attr(
+        not(target_arch = "wasm32"),
+        ignore = "Dioxus Native cannot deliver image error events (convert_image_data)"
+    )]
     async fn avatar_with_invalid_image_url_has_replacement_text() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
             rsx! {
                 ImageAvatar {
-                    src: "https://invalid-url.example/image.jpg",
+                    src: "data:image/png;base64,invalid",
                     alt: "Error avatar",
+                    aria_label: "Error avatar",
                     "EA"
                 }
             }
@@ -252,8 +256,8 @@ mod tests {
         let tester = render(TestComponent);
 
         tester
-            .query(by_name(eq("Error avatar")))
-            .expect(inner_html(eq("EA")))
+            .query(r#"span[role="img"][aria-label="Error avatar"][data-state="error"]"#)
+            .expect(inner_html(contains_substring("EA")))
             .await
     }
 }

@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
-use dioxus_primitives::dioxus_attributes::attributes;
 use dioxus_primitives::avatar::{self, AvatarState};
+use dioxus_primitives::dioxus_attributes::attributes;
 use dioxus_primitives::merge_attributes;
 
 #[css_module("/src/components/avatar/style.css")]
@@ -77,9 +77,7 @@ pub fn Avatar(props: AvatarProps) -> Element {
         props.size.to_class(),
         props.shape.to_class()
     );
-    let base = attributes!(span {
-        class
-    });
+    let base = attributes!(span { class });
     let merged = merge_attributes(vec![base, props.attributes]);
 
     rsx! {
@@ -202,5 +200,64 @@ pub fn ImageAvatar(props: ImageAvatarProps) -> Element {
                 {props.children}
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::components::avatar::ImageAvatar;
+    use dioxus::prelude::*;
+    use dioxus_test::{
+        by_role,
+        matchers::{attribute, contains_substring, eq, inner_html, some},
+        render, Result, Role,
+    };
+
+    #[dioxus_test::test]
+    async fn avatar_with_valid_image_shows_image() -> Result<()> {
+        #[component]
+        fn TestComponent() -> Element {
+            rsx! {
+                ImageAvatar {
+                    src: "https://example.com/avatar-image.png",
+                    alt: "Example avatar",
+                    "EA"
+                }
+            }
+        }
+        let tester = render(TestComponent);
+
+        tester
+            .query(by_role(Role::Image).having_name(eq("Example avatar")))
+            .expect(attribute(
+                "src",
+                some(eq("https://example.com/avatar-image.png")),
+            ))
+            .await
+    }
+
+    #[dioxus_test::test]
+    #[cfg_attr(
+        not(target_arch = "wasm32"),
+        ignore = "Dioxus Native cannot deliver image error events (convert_image_data)"
+    )]
+    async fn avatar_with_invalid_image_url_has_replacement_text() -> Result<()> {
+        #[component]
+        fn TestComponent() -> Element {
+            rsx! {
+                ImageAvatar {
+                    src: "data:image/png;base64,invalid",
+                    alt: "Error avatar",
+                    aria_label: "Error avatar",
+                    "EA"
+                }
+            }
+        }
+        let tester = render(TestComponent);
+
+        tester
+            .query(r#"span[role="img"][aria-label="Error avatar"][data-state="error"]"#)
+            .expect(inner_html(contains_substring("EA")))
+            .await
     }
 }

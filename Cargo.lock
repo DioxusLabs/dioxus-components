@@ -2274,7 +2274,7 @@ dependencies = [
 [[package]]
 name = "dioxus-test"
 version = "0.1.0"
-source = "git+https://github.com/DioxusLabs/dioxus-test#cb03b14344c5ef2c363889390f1fa3d7dc8b2f82"
+source = "git+https://github.com/DioxusLabs/dioxus-test#c2811e921e4c478c7e436e051a32fee3ca451275"
 dependencies = [
  "accesskit",
  "blitz-dom",
@@ -2304,7 +2304,7 @@ dependencies = [
 [[package]]
 name = "dioxus-test-macros"
 version = "0.1.0"
-source = "git+https://github.com/DioxusLabs/dioxus-test#cb03b14344c5ef2c363889390f1fa3d7dc8b2f82"
+source = "git+https://github.com/DioxusLabs/dioxus-test#c2811e921e4c478c7e436e051a32fee3ca451275"
 dependencies = [
  "proc-macro2",
  "quote",

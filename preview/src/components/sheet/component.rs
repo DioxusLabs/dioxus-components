@@ -149,12 +149,12 @@ mod tests {
     use crate::components::sheet::{Sheet, SheetContentClose, SheetSide};
     use dioxus::prelude::*;
     use dioxus_test::{
-        by_testid,
+        by_testid, DocumentTester,
         matchers::{attribute, contains_substring, eq, has_focus, inner_html, some},
         render, Result,
     };
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn sheet_is_initially_closed() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -176,7 +176,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn sheet_opens_when_requested() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -212,7 +212,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn sheet_closes_when_closee_button_clicked() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -245,8 +245,8 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
-    #[ignore = "Currently fails because the listener for the escape key is implemented in JavaScript, so is not available in the native stack"]
+    #[cfg(target_arch = "wasm32")] // Component under test uses JS eval, only available on Web
+    #[dioxus_test::test]
     async fn sheet_closes_when_escape_pressed() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -282,10 +282,10 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
-    #[ignore = "Currently fails because the focus trap is implemented in JavaScript, so it's unavailable in the native stack"]
+    #[cfg(target_arch = "wasm32")] // Component under test uses JS eval, only available on Web
+    #[dioxus_test::test]
     async fn first_input_is_focused_when_sheet_opens() -> Result<()> {
-        let tester = render(SheetWithThreeInputsAndCloseButton);
+        let tester = render_sheet_with_three_inputs();
 
         tester.query(by_testid("open-button")).click().await?;
 
@@ -295,9 +295,9 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn pressing_tab_puts_focus_on_second_element() -> Result<()> {
-        let tester = render(SheetWithThreeInputsAndCloseButton);
+        let tester = render_sheet_with_three_inputs();
         tester.query(by_testid("open-button")).click().await?;
         // Focus trap is not available in the native stack, so we must set the focus manually.
         tester.query(by_testid("first-input")).focus().await?;
@@ -310,9 +310,9 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn pressing_tab_twice_puts_focus_on_third_element() -> Result<()> {
-        let tester = render(SheetWithThreeInputsAndCloseButton);
+        let tester = render_sheet_with_three_inputs();
         tester.query(by_testid("open-button")).click().await?;
         // Focus trap is not available in the native stack, so we must set the focus manually.
         tester.query(by_testid("first-input")).focus().await?;
@@ -326,9 +326,9 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn pressing_tab_thrice_puts_focus_on_close_button() -> Result<()> {
-        let tester = render(SheetWithThreeInputsAndCloseButton);
+        let tester = render_sheet_with_three_inputs();
         tester.query(by_testid("open-button")).click().await?;
         // Focus trap is not available in the native stack, so we must set the focus manually.
         tester.query(by_testid("first-input")).focus().await?;
@@ -343,10 +343,10 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
-    #[ignore = "Currently fails because the focus trap is implemented in JavaScript, so it's unavailable in the native stack"]
+    #[cfg(target_arch = "wasm32")] // Component under test uses JS eval, only available on Web
+    #[dioxus_test::test]
     async fn pressing_tab_four_times_puts_focus_back_on_first_element() -> Result<()> {
-        let tester = render(SheetWithThreeInputsAndCloseButton);
+        let tester = render_sheet_with_three_inputs();
         tester.query(by_testid("open-button")).click().await?;
 
         tester.key_down(Key::Named(NamedKey::Tab), Modifiers::empty())?;
@@ -358,6 +358,16 @@ mod tests {
             .query(by_testid("first-input"))
             .expect(has_focus())
             .await
+    }
+
+    /// The focus trap is loaded from an `asset!`, which the browser test page does not serve. This
+    /// registers the file so that the component's own `document::Script` finds it. The native
+    /// backend ignores the registration.
+    fn render_sheet_with_three_inputs() -> DocumentTester {
+        render(SheetWithThreeInputsAndCloseButton).with_asset(
+            "focus-trap.js",
+            include_str!("../../../../primitives/src/js/focus-trap.js"),
+        )
     }
 
     #[component]

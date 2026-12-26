@@ -66,7 +66,7 @@ mod tests {
         render, Result,
     };
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn input_reacts_to_entered_text() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {

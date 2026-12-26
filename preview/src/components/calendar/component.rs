@@ -538,7 +538,7 @@ mod tests {
     use super::*;
     use dioxus_test::{
         by_name, by_role,
-        matchers::{attribute, contains_substring, eq, has_focus, inner_html, len, some},
+        matchers::{attribute, eq, has_focus, len, some},
         render, DocumentTester, Result, Role,
     };
 
@@ -561,7 +561,7 @@ mod tests {
         }
     }
 
-    #[test]
+    #[dioxus_test::test]
     fn calendar_renders_default_view_when_children_are_omitted() {
         let mut dom = VirtualDom::new(CalendarWithDefaultView);
         dom.rebuild_in_place();
@@ -571,7 +571,7 @@ mod tests {
         assert_eq!(html.matches("role=\"grid\"").count(), 1);
     }
 
-    #[test]
+    #[dioxus_test::test]
     fn calendar_month_count_renders_multiple_default_views() {
         let mut dom = VirtualDom::new(CalendarWithDefaultMonthCount);
         dom.rebuild_in_place();
@@ -657,7 +657,7 @@ mod tests {
         days.map(|day| fixed_date(year, month, day)).collect()
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn tab_from_the_navigation_buttons_moves_focus_to_the_focusable_day() -> Result<()> {
         let tester = render(TestCalendar);
         tester
@@ -670,7 +670,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2026, Month::May, 15)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn days_of_the_displayed_month_are_marked_as_current() -> Result<()> {
         let tester = render(TestCalendar);
 
@@ -680,7 +680,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn first_and_last_current_month_cells_are_the_first_and_last_days_of_the_month(
     ) -> Result<()> {
         let tester = render(TestCalendar);
@@ -703,7 +703,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn trailing_days_of_the_previous_month_are_marked_as_last() -> Result<()> {
         let tester = render(TestCalendar);
 
@@ -713,7 +713,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn leading_days_of_the_next_month_are_marked_as_next() -> Result<()> {
         let tester = render(TestCalendar);
 
@@ -723,7 +723,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn february_in_a_leap_year_has_29_current_month_days() -> Result<()> {
         let tester = render(CalendarInFebruary2024);
 
@@ -733,7 +733,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn february_in_a_common_year_has_28_current_month_days() -> Result<()> {
         let tester = render(CalendarInFebruary2026);
 
@@ -743,7 +743,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_near_the_end_of_a_month_moves_into_the_next_month() -> Result<()> {
         let tester = render(TestCalendar);
         focus_date(&tester, fixed_date(2026, Month::May, 28)).await?;
@@ -754,7 +754,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2026, Month::June, 4)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_up_near_the_start_of_a_month_moves_into_the_previous_month() -> Result<()> {
         let tester = render(TestCalendar);
         show_next_month(&tester, 6, 2026).await?;
@@ -766,7 +766,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2026, Month::May, 27)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_left_on_the_first_day_wraps_to_the_last_day_of_the_previous_month() -> Result<()>
     {
         let tester = render(TestCalendar);
@@ -779,7 +779,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2026, Month::May, 31)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn shift_arrow_down_in_december_displays_january_of_the_next_year() -> Result<()> {
         let tester = render(CalendarInDecember2026);
         focus_date(&tester, fixed_date(2026, Month::December, 1)).await?;
@@ -789,7 +789,7 @@ mod tests {
         expect_month_year(&tester, 1, 2027).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn shift_arrow_up_in_january_displays_december_of_the_previous_year() -> Result<()> {
         let tester = render(CalendarInJanuary2026);
         focus_date(&tester, fixed_date(2026, Month::January, 1)).await?;
@@ -799,7 +799,7 @@ mod tests {
         expect_month_year(&tester, 12, 2025).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_on_december_31_moves_to_january_1_of_the_next_year() -> Result<()> {
         let tester = render(CalendarInDecember2026);
         focus_date(&tester, fixed_date(2026, Month::December, 31)).await?;
@@ -810,7 +810,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2027, Month::January, 1)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_left_on_january_1_moves_to_december_31_of_the_previous_year() -> Result<()> {
         let tester = render(CalendarInJanuary2026);
         focus_date(&tester, fixed_date(2026, Month::January, 1)).await?;
@@ -821,7 +821,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2025, Month::December, 31)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_after_february_29_in_a_leap_year_moves_to_march_1() -> Result<()> {
         let tester = render(CalendarInFebruary2024);
         focus_date(&tester, fixed_date(2024, Month::February, 29)).await?;
@@ -832,7 +832,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2024, Month::March, 1)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_after_february_28_in_a_common_year_moves_to_march_1() -> Result<()> {
         let tester = render(CalendarInFebruary2026);
         focus_date(&tester, fixed_date(2026, Month::February, 28)).await?;
@@ -845,20 +845,16 @@ mod tests {
 
     async fn expect_month_year(tester: &DocumentTester, month: u8, year: i32) -> Result<()> {
         tester
-            .query(by_role(Role::ComboBox).having_name(eq("Month")))
-            .expect(inner_html(contains_substring(format!(
-                r#"<option value="{month}" selected="true">"#
-            ))))
+            .query(format!(r#"option[value="{month}"]"#))
+            .expect(attribute("selected", some(eq("true"))))
             .await?;
         tester
-            .query(by_role(Role::ComboBox).having_name(eq("Year")))
-            .expect(inner_html(contains_substring(format!(
-                r#"<option value="{year}" selected="true">"#
-            ))))
+            .query(format!(r#"option[value="{year}"]"#))
+            .expect(attribute("selected", some(eq("true"))))
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn previous_month_button_displays_the_previous_month() -> Result<()> {
         let tester = render(TestCalendar);
 
@@ -870,7 +866,7 @@ mod tests {
         expect_month_year(&tester, 4, 2026).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn next_month_button_displays_the_next_month() -> Result<()> {
         let tester = render(TestCalendar);
 
@@ -882,7 +878,7 @@ mod tests {
         expect_month_year(&tester, 6, 2026).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_moves_focus_to_the_next_day() -> Result<()> {
         let tester = render(TestCalendar);
         tester
@@ -895,7 +891,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2026, Month::May, 16)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_left_moves_focus_to_the_previous_day() -> Result<()> {
         let tester = render(TestCalendar);
         tester
@@ -908,7 +904,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2026, Month::May, 14)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_moves_focus_a_week_forward() -> Result<()> {
         let tester = render(TestCalendar);
         tester
@@ -921,7 +917,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2026, Month::May, 22)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_up_moves_focus_a_week_back() -> Result<()> {
         let tester = render(TestCalendar);
         tester
@@ -934,7 +930,7 @@ mod tests {
         expect_date_focused(&tester, fixed_date(2026, Month::May, 8)).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_on_the_last_day_wraps_to_the_first_day_of_the_next_month() -> Result<()> {
         let tester = render(TestCalendar);
         tester
@@ -955,7 +951,7 @@ mod tests {
         ((target - start).whole_days() + 6) / 7
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_repeated_moves_forward_one_year() -> Result<()> {
         let tester = render(TestCalendar);
         tester
@@ -970,7 +966,7 @@ mod tests {
         expect_month_year(&tester, 5, 2027).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_up_repeated_moves_back_one_year() -> Result<()> {
         let tester = render(TestCalendar);
         tester
@@ -988,7 +984,7 @@ mod tests {
         expect_month_year(&tester, 5, 2026).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn shift_arrow_down_displays_the_next_month() -> Result<()> {
         let tester = render(TestCalendar);
         tester
@@ -1001,7 +997,7 @@ mod tests {
         expect_month_year(&tester, 6, 2026).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn shift_arrow_up_displays_the_previous_month() -> Result<()> {
         let tester = render(TestCalendar);
         tester
@@ -1014,7 +1010,7 @@ mod tests {
         expect_month_year(&tester, 4, 2026).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_traverses_the_whole_month() -> Result<()> {
         let tester = render(TestCalendar);
         focus_date(&tester, fixed_date(2026, Month::May, 1)).await?;
@@ -1029,7 +1025,7 @@ mod tests {
         expect_month_year(&tester, 5, 2026).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_left_traverses_the_whole_month_in_reverse() -> Result<()> {
         let tester = render(TestCalendar);
         focus_date(&tester, fixed_date(2026, Month::May, 31)).await?;

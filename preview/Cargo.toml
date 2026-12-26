@@ -16,7 +16,7 @@ palette = "0.7.6"
 unic-langid = { version = "0.9", features = ["macros"] }
 strum = { version = "0.27.2", features = ["derive"] }
 tracing = { workspace = true }
-time = { version = "0.3.44", features = ["std", "macros"] }
+time = { version = "0.3.44", features = ["std", "macros", "wasm-bindgen"] }
 web-time = "1"
 
 

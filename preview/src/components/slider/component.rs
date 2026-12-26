@@ -101,14 +101,14 @@ mod tests {
         Ok(())
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn slider_initially_has_its_default_value() -> Result<()> {
         let tester = render(main::Demo);
 
         expect_thumb_attribute(&tester, DEMO_SLIDER, 0, "aria-valuenow", "50").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn shift_arrow_right_increases_the_value_by_ten_steps() -> Result<()> {
         let tester = render(main::Demo);
         focus_thumb(&tester, DEMO_SLIDER, 0).await?;
@@ -118,7 +118,7 @@ mod tests {
         expect_thumb_attribute(&tester, DEMO_SLIDER, 0, "aria-valuenow", "60").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn repeated_shift_arrow_right_keeps_increasing_the_value() -> Result<()> {
         let tester = render(main::Demo);
         focus_thumb(&tester, DEMO_SLIDER, 0).await?;
@@ -129,7 +129,7 @@ mod tests {
         expect_thumb_attribute(&tester, DEMO_SLIDER, 0, "aria-valuenow", "70").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn shift_arrow_left_decreases_the_value_by_ten_steps() -> Result<()> {
         let tester = render(main::Demo);
         focus_thumb(&tester, DEMO_SLIDER, 0).await?;
@@ -139,7 +139,7 @@ mod tests {
         expect_thumb_attribute(&tester, DEMO_SLIDER, 0, "aria-valuenow", "40").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_left_decreases_the_value_by_one_step() -> Result<()> {
         let tester = render(main::Demo);
         focus_thumb(&tester, DEMO_SLIDER, 0).await?;
@@ -149,7 +149,7 @@ mod tests {
         expect_thumb_attribute(&tester, DEMO_SLIDER, 0, "aria-valuenow", "49").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_increases_the_value_by_one_step() -> Result<()> {
         let tester = render(main::Demo);
         focus_thumb(&tester, DEMO_SLIDER, 0).await?;
@@ -159,7 +159,7 @@ mod tests {
         expect_thumb_attribute(&tester, DEMO_SLIDER, 0, "aria-valuenow", "51").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn dynamic_range_slider_initially_spans_zero_to_one_hundred() -> Result<()> {
         let tester = render(dynamic_range::Demo);
 
@@ -167,7 +167,7 @@ mod tests {
         expect_thumb_attribute(&tester, DYNAMIC_RANGE_SLIDER, 0, "aria-valuemax", "100").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn switching_to_absolute_mode_changes_the_maximum_to_one_thousand() -> Result<()> {
         let tester = render(dynamic_range::Demo);
 
@@ -178,7 +178,7 @@ mod tests {
         expect_thumb_attribute(&tester, DYNAMIC_RANGE_SLIDER, 0, "aria-valuemax", "1000").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn switching_back_to_percentage_mode_restores_the_maximum_of_one_hundred() -> Result<()> {
         let tester = render(dynamic_range::Demo);
         let mode_switch = by_name(eq("Percentage"));
@@ -191,7 +191,7 @@ mod tests {
         expect_thumb_attribute(&tester, DYNAMIC_RANGE_SLIDER, 0, "aria-valuemax", "100").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn range_slider_has_two_thumbs() -> Result<()> {
         let tester = render(range::Demo);
 
@@ -201,7 +201,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn range_slider_thumbs_initially_have_their_default_values() -> Result<()> {
         let tester = render(range::Demo);
 
@@ -209,7 +209,7 @@ mod tests {
         expect_thumb_attribute(&tester, RANGE_SLIDER, 1, "aria-valuenow", "80").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn range_slider_thumbs_are_bounded_by_each_other() -> Result<()> {
         let tester = render(range::Demo);
 
@@ -217,7 +217,7 @@ mod tests {
         expect_thumb_attribute(&tester, RANGE_SLIDER, 1, "aria-valuemin", "20").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_moves_the_first_range_thumb_by_one_step() -> Result<()> {
         let tester = render(range::Demo);
         focus_thumb(&tester, RANGE_SLIDER, 0).await?;
@@ -227,7 +227,7 @@ mod tests {
         expect_thumb_attribute(&tester, RANGE_SLIDER, 0, "aria-valuenow", "21").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn first_range_thumb_stops_at_the_second_thumb() -> Result<()> {
         let tester = render(range::Demo);
         focus_thumb(&tester, RANGE_SLIDER, 0).await?;
@@ -238,7 +238,7 @@ mod tests {
         expect_thumb_attribute(&tester, RANGE_SLIDER, 1, "aria-valuenow", "80").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn second_range_thumb_lower_bound_follows_the_first_thumb() -> Result<()> {
         let tester = render(range::Demo);
         focus_thumb(&tester, RANGE_SLIDER, 0).await?;
@@ -248,7 +248,7 @@ mod tests {
         expect_thumb_attribute(&tester, RANGE_SLIDER, 1, "aria-valuemin", "80").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn collided_range_thumbs_allow_the_second_thumb_to_move_up() -> Result<()> {
         let tester = render(range::Demo);
         focus_thumb(&tester, RANGE_SLIDER, 0).await?;
@@ -261,7 +261,7 @@ mod tests {
         expect_thumb_attribute(&tester, RANGE_SLIDER, 0, "aria-valuemax", "81").await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn collided_range_thumbs_allow_the_first_thumb_to_move_down() -> Result<()> {
         let tester = render(range::Demo);
         focus_thumb(&tester, RANGE_SLIDER, 0).await?;

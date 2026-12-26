@@ -458,7 +458,7 @@ mod tests {
         render, Result, Role,
     };
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_moves_focus_to_next_tab() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -514,7 +514,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_right_on_the_last_tab_moves_focus_to_first_tab() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -570,7 +570,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_left_moves_focus_to_previous_tab() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -626,7 +626,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_left_on_first_tab_moves_focus_to_last_tab() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -682,7 +682,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn clicking_a_tab_opens_it() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -727,7 +727,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn clicking_another_tab_switches_to_it() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {

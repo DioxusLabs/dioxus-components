@@ -521,7 +521,7 @@ mod tests {
         render, Result, Role,
     };
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn component_reports_it_is_opened_after_button_clicked() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -551,7 +551,7 @@ mod tests {
         item.expect(attribute("data-open", some(eq("true")))).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn closes_one_item_when_another_is_opened() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -596,7 +596,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_moves_to_next_item() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -639,7 +639,7 @@ mod tests {
         second_opener.expect(has_focus()).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_up_moves_to_previous_item() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -682,7 +682,7 @@ mod tests {
         first_opener.expect(has_focus()).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_skips_disabled_item() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -736,7 +736,7 @@ mod tests {
         second_opener.expect(has_focus()).await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_up_skips_disabled_item() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {

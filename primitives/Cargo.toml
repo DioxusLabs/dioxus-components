@@ -16,7 +16,7 @@ dioxus.workspace = true
 dioxus-attributes = { path = "../dioxus-attributes" }
 dioxus-timers.workspace = true
 dioxus-vdom.workspace = true
-time = { version = "0.3.44", features = ["std", "macros", "parsing", "local-offset"] }
+time = { version = "0.3.44", features = ["std", "macros", "parsing", "local-offset", "wasm-bindgen"] }
 num-integer = "0.1.46"
 tracing.workspace = true
 serde = { version = "1.0", features = ["derive"] }
@@ -27,6 +27,8 @@ lazy-js-bundle.workspace = true
 
 [dev-dependencies]
 dioxus-ssr.workspace = true
+dioxus-test.workspace = true
+tokio.workspace = true
 
 [features]
 default = ["router"]

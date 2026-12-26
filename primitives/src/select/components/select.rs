@@ -357,7 +357,7 @@ mod tests {
         render, Result, Role,
     };
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn clicking_the_trigger_opens_the_menu() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -393,7 +393,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn opening_the_menu_moves_focus_to_the_menu() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -429,7 +429,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_in_the_menu_focuses_the_first_option() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -470,7 +470,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_on_an_option_focuses_the_next_option() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -516,7 +516,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_up_on_an_option_focuses_the_previous_option() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -563,7 +563,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn enter_on_an_option_closes_the_menu() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -609,7 +609,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn enter_on_an_option_displays_it_in_the_trigger() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -655,7 +655,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn typeahead_focuses_the_matching_option() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -698,7 +698,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn escape_closes_the_menu() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -739,7 +739,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn tab_in_the_menu_closes_the_menu() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -780,7 +780,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn tab_on_an_option_closes_the_menu() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -826,7 +826,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn no_option_is_selected_initially() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -865,7 +865,7 @@ mod tests {
             .immediately()
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn an_option_chosen_earlier_is_marked_selected_when_the_menu_reopens() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -916,7 +916,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_on_the_trigger_opens_the_menu_and_focuses_the_first_option() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -953,7 +953,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_up_on_the_trigger_opens_the_menu_and_focuses_the_last_option() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -990,7 +990,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn disabled_option_is_marked_aria_disabled() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1045,7 +1045,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn arrow_down_skips_disabled_option() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1111,7 +1111,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn typeahead_skips_disabled_options() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1173,7 +1173,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn multi_select_shows_default_values_in_the_trigger() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1214,7 +1214,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn multi_select_marks_default_values_as_selected() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1257,7 +1257,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn multi_select_marks_other_options_as_not_selected() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1300,7 +1300,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn multi_select_menu_is_aria_multiselectable() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1343,7 +1343,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn space_on_a_selected_option_deselects_it() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1396,7 +1396,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn space_on_an_option_leaves_the_menu_open() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1449,7 +1449,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn enter_on_an_unselected_option_selects_it() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1504,7 +1504,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn enter_on_an_option_leaves_the_menu_open() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1559,7 +1559,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn escape_closes_the_multi_select_menu() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1607,7 +1607,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn trigger_shows_options_selected_while_menu_was_open() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {
@@ -1668,7 +1668,7 @@ mod tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn trigger_omits_options_deselected_while_menu_was_open() -> Result<()> {
         #[component]
         fn TestComponent() -> Element {

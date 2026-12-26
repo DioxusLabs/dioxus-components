@@ -892,7 +892,7 @@ mod dioxus_test_tests {
     };
     use std::time::Duration;
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn toast_appears_when_triggered() -> Result<()> {
         #[component]
         pub fn TestComponent() -> Element {
@@ -934,7 +934,7 @@ mod dioxus_test_tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn toast_disappears_when_closed() -> Result<()> {
         #[component]
         pub fn TestComponent() -> Element {
@@ -978,7 +978,7 @@ mod dioxus_test_tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn two_toasts_can_open() -> Result<()> {
         #[component]
         pub fn TestComponent() -> Element {
@@ -1022,7 +1022,7 @@ mod dioxus_test_tests {
             .await
     }
 
-    #[tokio::test]
+    #[dioxus_test::test]
     async fn one_toast_is_left_after_two_opened_and_one_closed() -> Result<()> {
         #[component]
         pub fn TestComponent() -> Element {

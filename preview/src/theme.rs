@@ -5,6 +5,9 @@ const COOKIE_NAME: &str = "dx_theme";
 const CHANNEL_NAME: &str = "dx-theme";
 
 pub fn theme_seed() {
+    if crate::is_native() {
+        return;
+    }
     _ = document::eval(&format!(
         r#"
         (function () {{
@@ -48,6 +51,12 @@ pub fn theme_seed() {
 }
 
 pub fn set_theme(dark_mode: bool) {
+    #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
+    if let Some(theme) = try_consume_context::<crate::native::NativeTheme>() {
+        theme.set_dark_mode(dark_mode);
+        return;
+    }
+
     let theme = if dark_mode { "dark" } else { "light" };
 
     _ = document::eval(&format!(
@@ -88,6 +97,11 @@ pub fn set_theme(dark_mode: bool) {
 
 #[component]
 pub fn DarkModeToggle() -> Element {
+    #[cfg(all(feature = "native", not(target_arch = "wasm32")))]
+    if crate::is_native() {
+        return rsx! { crate::native::NativeThemeSwitch {} };
+    }
+
     rsx! {
         button {
             class: "dx-dark-mode-toggle dx-dark-mode-only",

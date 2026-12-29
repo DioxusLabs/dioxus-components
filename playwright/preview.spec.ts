@@ -38,6 +38,21 @@ test.describe("details", () => {
   });
 });
 
+test("preview theme persists and updates the sidebar iframe", async ({ page }) => {
+  await page.goto("http://127.0.0.1:8080/component/?name=sidebar");
+  const frame = page.frameLocator("iframe").first();
+  await expect(frame.locator('[data-slot="sidebar-wrapper"]')).toBeVisible();
+  const toggle = page.getByRole("button", { name: "Enable dark mode" });
+  const lightToggle = page.getByRole("button", { name: "Enable light mode" });
+  if (await lightToggle.isVisible()) await lightToggle.click();
+  await toggle.click();
+
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(frame.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
 test("preview player advances, pauses and resumes", async ({ page }) => {
   await page.goto("http://127.0.0.1:8080/");
   const player = page.locator(".dx-widget-card").filter({ hasText: "Midnight City" });

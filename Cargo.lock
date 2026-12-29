@@ -5793,6 +5793,7 @@ dependencies = [
  "dioxus-primitives",
  "dioxus-ssr",
  "dioxus-timers",
+ "dirs",
  "fastrand",
  "palette",
  "pulldown-cmark",

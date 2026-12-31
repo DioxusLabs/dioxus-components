@@ -58,14 +58,27 @@ pub mod virtual_list;
 
 pub(crate) const FOCUS_TRAP_JS: Asset = asset!("/src/js/focus-trap.js");
 
+/// Format the id of the `n`th element created by this process.
+///
+/// The server and the browser each count from zero, and the ids the server rendered are carried
+/// over to the client during hydration. An element the client creates afterwards (a dialog that
+/// opens, a row that is added) must not get an id the server already gave to another element still
+/// in the document, so ids created in the browser use their own namespace.
+fn format_unique_id(n: usize, in_browser: bool) -> String {
+    if in_browser {
+        format!("dxc-c{n}")
+    } else {
+        format!("dxc-{n}")
+    }
+}
+
 /// Generate a runtime-unique id.
 fn use_unique_id() -> Signal<String> {
     static NEXT_ID: AtomicUsize = AtomicUsize::new(0);
 
     let initial_value = use_hook(|| {
         let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
-        let id_str = format!("dxc-{id}");
-        id_str
+        format_unique_id(id, cfg!(all(target_arch = "wasm32", target_os = "unknown")))
     });
 
     let initial_value = dioxus_fullstack_core::use_server_cached(move || initial_value.clone());
@@ -436,6 +449,14 @@ mod tests {
         match &attr.value {
             Text(s) => s,
             _ => panic!("expected Text"),
+        }
+    }
+
+    #[test]
+    fn browser_ids_never_equal_server_ids() {
+        let server: Vec<String> = (0..200).map(|n| format_unique_id(n, false)).collect();
+        for n in 0..200 {
+            assert!(!server.contains(&format_unique_id(n, true)));
         }
     }
 
